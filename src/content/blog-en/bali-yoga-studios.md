@@ -22,6 +22,8 @@ Alchemy’s vegan café is just across the road.
 
 Alchemy also has a studio in Uluwatu, near the ocean. Like the Ubud studio, it’s open-sided with just a roof, so you can feel nature all around you.
 
+![A beach in Uluwatu and the turquoise sea, seen through the leaves](../../assets/blog/bali-uluwatu-beach.jpg)
+
 If you’re visiting both Ubud and Uluwatu, comparing the two Alchemy studios is fun in itself.
 
 ## 3. The Yoga Barn (Ubud): a whole “yoga village”

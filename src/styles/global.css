@@ -6,6 +6,9 @@
   --paper: #fbf9f4;       /* 明るい紙色 */
   --green: #2f4a3a;       /* 深緑：アクセント */
   --green-soft: #5d7564;  /* 柔らかい緑 */
+  --green-deep: #1c2f25;  /* さらに深い緑：ヘッダー・表紙・フッターの背景 */
+  --accent: #c9a45c;      /* 黄土色：深緑の上だけで使う差し色 */
+  --on-dark: #efe9dc;     /* 深緑の上の文字色 */
   --ink: #2b2b28;         /* 本文の文字色（真っ黒より目に優しい） */
   --muted: #6f6b62;       /* 補足テキスト */
   --line: #d9d2c3;        /* 罫線 */
@@ -65,11 +68,23 @@ a.tag:hover { border-color: var(--green); color: var(--green); }
 
 /* 写真が入るまでの仮の枠（写真を入れると自動的に置き換わる） */
 .photo-placeholder {
-  aspect-ratio: 4 / 3; background:
-    linear-gradient(135deg, var(--kinari-deep), #dfe5dc);
-  display: grid; place-items: center; color: var(--green-soft);
-  font-size: 0.8rem; letter-spacing: 0.2em;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 75% 20%, var(--green), var(--green-deep) 70%);
+  display: grid; place-items: center; color: var(--accent);
+  font-family: var(--font-serif); font-size: 0.85rem; letter-spacing: 0.2em;
 }
+
+/* 深緑の上で使うボタン */
+.btn.on-dark { border-color: var(--accent); background: var(--accent); color: var(--green-deep); }
+.btn.on-dark:hover { background: transparent; color: var(--accent); }
+.btn.on-dark.ghost { background: transparent; border-color: color-mix(in srgb, var(--on-dark) 40%, transparent); color: var(--on-dark); }
+.btn.on-dark.ghost:hover { border-color: var(--on-dark); color: var(--on-dark); }
+
+/* ページ見出しの下の短い線（雑誌の見出し風） */
+h1::after {
+  content: ''; display: block; width: 2.5rem; height: 2px; background: var(--green); margin-top: 1rem;
+}
+.head h1::after, .center h1::after { margin-inline: auto; }
 
 /* 記事本文 */
 .prose { font-size: 1.0625rem; }

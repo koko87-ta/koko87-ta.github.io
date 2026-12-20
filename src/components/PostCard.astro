@@ -9,7 +9,7 @@ const { title, description, pubDate, category, heroImage, heroAlt } = post.data;
 ---
 <article class="card">
   <a href={`/blog/${post.id}/`} class="thumb" tabindex="-1" aria-hidden="true">
-    {heroImage ? <Image src={heroImage} alt={heroAlt ?? ''} width={640} /> : <div class="photo-placeholder">PHOTO</div>}
+    {heroImage ? <Image src={heroImage} alt={heroAlt ?? ''} width={640} /> : <div class="photo-placeholder">{categoryLabel(category)}</div>}
   </a>
   <p class="meta"><a href={`/blog/category/${category}/`}>{categoryLabel(category)}</a> · <FormattedDate date={pubDate} /></p>
   <h3><a href={`/blog/${post.id}/`}>{title}</a></h3>

@@ -1,69 +1,118 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE_TAGLINE, SITE_DESCRIPTION, CATEGORIES } from '../consts';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, CATEGORIES } from '../consts';
 import { getPosts, getWorks } from '../lib/posts';
 const posts = (await getPosts()).slice(0, 3);
 const works = (await getWorks()).slice(0, 2);
+const year = new Date().getFullYear();
+const [first, ...rest] = SITE_TITLE.split(' ');
 ---
 <BaseLayout>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Journal &amp; Portfolio</p>
-        <h1>{SITE_TAGLINE}</h1>
-        <p class="lead">{SITE_DESCRIPTION}</p>
-        <p class="actions"><a class="btn" href="/blog/">ブログを読む</a> <a class="btn ghost" href="/works/">実績を見る</a></p>
-      </div>
-      <!-- 写真を入れるときは public/images/hero.jpg を置き、下の div を <img src="/images/hero.jpg" alt="説明"> に置き換えます -->
-      <div class="photo-placeholder hero-photo">PHOTO</div>
-    </div>
-  </section>
-
-  <section class="section band">
+  <!-- 表紙：雑誌のカバーのような深緑のエリア -->
+  <section class="cover">
     <div class="wrap">
-      <p class="eyebrow">Topics</p>
-      <h2>書いていること</h2>
-      <ul class="topics">
-        {CATEGORIES.map((c) => (
-          <li><a href={`/blog/category/${c.slug}/`}><span class="t">{c.label}</span><span class="d">{c.description}</span></a></li>
-        ))}
-      </ul>
+      <p class="issue"><span>Journal &amp; Portfolio</span><span>Vol.01 — {year}</span></p>
+      <div class="cover-grid">
+        <div class="masthead">
+          <h1 class="title" aria-label={SITE_TITLE}><span>{first}</span><span>{rest.join(' ')}</span></h1>
+          <p class="tagline">{SITE_TAGLINE}</p>
+          <p class="desc">{SITE_DESCRIPTION}</p>
+          <p class="actions"><a class="btn on-dark" href="/blog/">ブログを読む</a> <a class="btn on-dark ghost" href="/works/">実績を見る</a></p>
+        </div>
+        <nav class="contents" aria-label="書いていること">
+          <p class="contents-label">Contents</p>
+          <ol>
+            {CATEGORIES.map((c, i) => (
+              <li>
+                <a href={`/blog/category/${c.slug}/`}>
+                  <span class="no">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="t">{c.label}</span>
+                  <span class="d">{c.description}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       <div class="head-row"><div><p class="eyebrow">Latest</p><h2>新着記事</h2></div><a href="/blog/">すべて見る →</a></div>
-      {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="muted">記事を準備中です。</p>}
+      {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="empty">最初の記事を準備中です。もうしばらくお待ちください。</p>}
     </div>
   </section>
 
-  <section class="section band">
+  <section class="section dark">
     <div class="wrap">
       <div class="head-row"><div><p class="eyebrow">Works</p><h2>制作実績</h2></div><a href="/works/">すべて見る →</a></div>
       {works.length ? (
-        <ul class="works">{works.map((w) => <li><a href={`/works/${w.id}/`}><span class="t">{w.data.title}</span><span class="d">{w.data.description}</span></a></li>)}</ul>
-      ) : <p class="muted">実績を準備中です。</p>}
+        <ul class="works">{works.map((w, i) => <li><a href={`/works/${w.id}/`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span class="t">{w.data.title}</span><span class="d">{w.data.description}</span></a></li>)}</ul>
+      ) : <p class="empty">実績を準備中です。</p>}
     </div>
   </section>
 </BaseLayout>
 <style>
-  .hero { padding-block: clamp(3rem, 8vw, 6rem); }
-  .hero-grid { display: grid; gap: 3rem; align-items: center; grid-template-columns: 1.1fr 1fr; }
-  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); }
-  .hero-photo { aspect-ratio: 4 / 5; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .ghost { border-color: var(--line); color: var(--muted); }
-  .band { background: var(--paper); }
-  .band h2, .section h2 { margin-top: 0; }
-  .topics, .works { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .topics a, .works a { display: grid; gap: 0.4rem; padding: 2rem 1.5rem; background: var(--paper); text-decoration: none; height: 100%; transition: background 0.2s; }
-  .topics a:hover, .works a:hover { background: var(--kinari); }
-  .t { font-family: var(--font-serif); color: var(--ink); font-size: 1.05rem; }
-  .d { color: var(--muted); font-size: 0.85rem; }
-  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
+  /* ---- 表紙 ---- */
+  .cover {
+    background:
+      radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--green) 70%, transparent), transparent 60%),
+      var(--green-deep);
+    color: var(--on-dark);
+    padding-block: clamp(2rem, 5vw, 3rem) clamp(3.5rem, 8vw, 6rem);
+  }
+  .issue {
+    display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 clamp(2.5rem, 7vw, 5rem);
+    padding-bottom: 0.9rem; border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent);
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+  }
+  .cover-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: end; }
+  .title {
+    font-family: 'Didot', 'Bodoni 72', 'Playfair Display', var(--font-serif);
+    font-weight: 400; font-size: clamp(3.4rem, 10.5vw, 8.5rem); line-height: 0.92; letter-spacing: -0.01em;
+    margin: 0 0 2rem; color: var(--on-dark);
+  }
+  .title::after { display: none; }
+  .title span { display: block; }
+  .title span + span { font-style: italic; color: var(--accent); padding-left: 0.6em; }
+  .tagline { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.6vw, 1.7rem); letter-spacing: 0.08em; margin: 0 0 1rem; }
+  .desc { color: color-mix(in srgb, var(--on-dark) 70%, transparent); font-size: 0.92rem; max-width: 32rem; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+
+  .contents-label { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem; }
+  .contents ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent); }
+  .contents li { border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent); }
+  .contents a {
+    display: grid; grid-template-columns: 3rem 1fr; column-gap: 0.5rem; padding: 1.1rem 0.25rem;
+    color: var(--on-dark); text-decoration: none; transition: padding 0.25s, background 0.25s;
+  }
+  .contents a:hover { padding-left: 0.9rem; background: color-mix(in srgb, var(--on-dark) 6%, transparent); }
+  .contents .no { grid-row: span 2; font-family: 'Didot', 'Bodoni 72', var(--font-serif); font-style: italic; font-size: 1.6rem; line-height: 1.2; color: var(--accent); }
+  .contents .t { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 0.06em; }
+  .contents .d { font-size: 0.8rem; color: color-mix(in srgb, var(--on-dark) 60%, transparent); line-height: 1.7; }
+
+  /* ---- 中身 ---- */
+  .section h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2.5rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--ink); }
   .head-row > a { font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem 2rem; }
-  @media (max-width: 48rem) { .hero-grid { grid-template-columns: 1fr; } .hero-photo { aspect-ratio: 4 / 3; order: -1; } }
+  .empty { font-family: var(--font-serif); color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+  .dark { background: var(--green-deep); color: var(--on-dark); }
+  .dark h2 { color: var(--on-dark); }
+  .dark .eyebrow { color: var(--accent); }
+  .dark .head-row { border-bottom-color: color-mix(in srgb, var(--on-dark) 40%, transparent); }
+  .dark .head-row > a { color: var(--accent); }
+  .dark .empty { color: color-mix(in srgb, var(--on-dark) 60%, transparent); }
+  .works { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+  .works a { display: grid; gap: 0.5rem; padding: 0 0 1.5rem; border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent); color: var(--on-dark); text-decoration: none; }
+  .works .no { font-family: 'Didot', 'Bodoni 72', var(--font-serif); font-style: italic; font-size: 2rem; color: var(--accent); line-height: 1; }
+  .works .t { font-family: var(--font-serif); font-size: 1.2rem; }
+  .works a:hover .t { color: var(--accent); }
+  .works .d { font-size: 0.85rem; color: color-mix(in srgb, var(--on-dark) 65%, transparent); }
+
+  @media (max-width: 52rem) { .cover-grid { grid-template-columns: 1fr; align-items: start; } }
+  @media (max-width: 30rem) { .issue span:last-child { display: none; } }
 </style>

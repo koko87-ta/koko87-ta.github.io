@@ -1,0 +1,23 @@
+---
+import { SITE_TITLE, AUTHOR_NAME, NAV } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap inner">
+    <p class="name">{SITE_TITLE}</p>
+    <ul>
+      {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+    <p class="copy">&copy; {year} {AUTHOR_NAME}</p>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--green); color: var(--kinari); }
+  .inner { padding-block: 3.5rem; display: grid; gap: 1rem; justify-items: center; text-align: center; }
+  .name { font-family: var(--font-serif); letter-spacing: 0.15em; margin: 0; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 0; margin: 0; }
+  a { color: var(--kinari); opacity: 0.8; text-decoration: none; font-size: 0.85rem; letter-spacing: 0.1em; }
+  a:hover { opacity: 1; color: var(--kinari); }
+  .copy { font-size: 0.75rem; opacity: 0.6; margin: 0; }
+</style>

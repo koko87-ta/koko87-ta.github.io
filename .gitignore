@@ -1,0 +1,12 @@
+# ビルド成果物（GitHub Actions が毎回作るのでコミットしない）
+dist/
+.astro/
+node_modules/
+
+# 環境変数（秘密情報を入れる可能性があるファイルは絶対にコミットしない）
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store

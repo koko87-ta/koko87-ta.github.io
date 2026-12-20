@@ -1,0 +1,30 @@
+// サイト全体の設定。サイト名が決まったらここを変えるだけで全ページに反映されます。
+export const SITE_TITLE = 'サイト名（仮）';
+export const SITE_TAGLINE = '暮らしと学びと、はたらくこと。';
+export const SITE_DESCRIPTION =
+  '海外生活・教育・キャリア・AI/Webマーケティングについて書く個人ブログ兼ポートフォリオ。';
+export const SITE_LANG = 'ja';
+export const AUTHOR_NAME = 'koko'; // 公開してよい表示名だけを書く
+
+// GA4 / Search Console のIDは GitHub の Variables から渡します（コードに直書きしない）
+export const GA_ID = import.meta.env.PUBLIC_GA_ID ?? '';
+export const GSC_VERIFICATION = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
+
+// ブログカテゴリー。slug は URL（/blog/category/<slug>/）に使われます。
+export const CATEGORIES = [
+  { slug: 'overseas-life', label: '海外生活・旅行', description: '海外での暮らしや旅の記録。' },
+  { slug: 'learning', label: '教育・学び', description: '教育や学び続けることについて。' },
+  { slug: 'career', label: 'キャリア・働き方', description: '転職・業務委託・これからの働き方。' },
+  { slug: 'ai-marketing', label: 'AI・Webマーケティング', description: 'AI活用とSEO・Webマーケティングの実践。' },
+] as const;
+
+export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
+export const categoryLabel = (slug: string) =>
+  CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
+
+export const NAV = [
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/works/', label: 'Works' },
+];

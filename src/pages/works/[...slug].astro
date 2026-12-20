@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getWorks } from '../../lib/posts';
+export async function getStaticPaths() {
+  const works = await getWorks();
+  return works.map((w) => ({ params: { slug: w.id }, props: { work: w } }));
+}
+const { work } = Astro.props;
+const { Content } = await render(work);
+const { title, description, role, tools, url, cover, coverAlt } = work.data;
+---
+<BaseLayout title={title} description={description} image={cover?.src}>
+  <article class="section">
+    <header class="narrow">
+      <p class="eyebrow">Works</p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <dl class="facts">
+        {role && <><dt>担当</dt><dd>{role}</dd></>}
+        {tools.length > 0 && <><dt>使用ツール</dt><dd>{tools.join(' / ')}</dd></>}
+        {url && <><dt>URL</dt><dd><a href={url} rel="noopener" target="_blank">{url}</a></dd></>}
+      </dl>
+    </header>
+    {cover && <div class="wrap cover"><Image src={cover} alt={coverAlt ?? ''} width={1200} /></div>}
+    <div class="narrow prose"><Content /></div>
+    <div class="narrow back"><a href="/works/">← 実績一覧へ</a></div>
+  </article>
+</BaseLayout>
+<style>
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; font-size: 0.9rem; margin: 2rem 0 3rem; padding: 1.5rem 0; border-block: 1px solid var(--line); }
+  .facts dt { color: var(--green-soft); }
+  .facts dd { margin: 0; }
+  .cover { margin-bottom: 3rem; }
+  .back { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+</style>

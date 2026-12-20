@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE_TAGLINE, SITE_DESCRIPTION, CATEGORIES } from '../consts';
+import { getPosts, getWorks } from '../lib/posts';
+const posts = (await getPosts()).slice(0, 3);
+const works = (await getWorks()).slice(0, 2);
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Journal &amp; Portfolio</p>
+        <h1>{SITE_TAGLINE}</h1>
+        <p class="lead">{SITE_DESCRIPTION}</p>
+        <p class="actions"><a class="btn" href="/blog/">ブログを読む</a> <a class="btn ghost" href="/works/">実績を見る</a></p>
+      </div>
+      <!-- 写真を入れるときは public/images/hero.jpg を置き、下の div を <img src="/images/hero.jpg" alt="説明"> に置き換えます -->
+      <div class="photo-placeholder hero-photo">PHOTO</div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <p class="eyebrow">Topics</p>
+      <h2>書いていること</h2>
+      <ul class="topics">
+        {CATEGORIES.map((c) => (
+          <li><a href={`/blog/category/${c.slug}/`}><span class="t">{c.label}</span><span class="d">{c.description}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row"><div><p class="eyebrow">Latest</p><h2>新着記事</h2></div><a href="/blog/">すべて見る →</a></div>
+      {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="muted">記事を準備中です。</p>}
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="head-row"><div><p class="eyebrow">Works</p><h2>制作実績</h2></div><a href="/works/">すべて見る →</a></div>
+      {works.length ? (
+        <ul class="works">{works.map((w) => <li><a href={`/works/${w.id}/`}><span class="t">{w.data.title}</span><span class="d">{w.data.description}</span></a></li>)}</ul>
+      ) : <p class="muted">実績を準備中です。</p>}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .hero { padding-block: clamp(3rem, 8vw, 6rem); }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; grid-template-columns: 1.1fr 1fr; }
+  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); }
+  .hero-photo { aspect-ratio: 4 / 5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .ghost { border-color: var(--line); color: var(--muted); }
+  .band { background: var(--paper); }
+  .band h2, .section h2 { margin-top: 0; }
+  .topics, .works { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .topics a, .works a { display: grid; gap: 0.4rem; padding: 2rem 1.5rem; background: var(--paper); text-decoration: none; height: 100%; transition: background 0.2s; }
+  .topics a:hover, .works a:hover { background: var(--kinari); }
+  .t { font-family: var(--font-serif); color: var(--ink); font-size: 1.05rem; }
+  .d { color: var(--muted); font-size: 0.85rem; }
+  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
+  .head-row > a { font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem 2rem; }
+  @media (max-width: 48rem) { .hero-grid { grid-template-columns: 1fr; } .hero-photo { aspect-ratio: 4 / 3; order: -1; } }
+</style>

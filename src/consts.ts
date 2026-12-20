@@ -1,5 +1,5 @@
 // サイト全体の設定。サイト名が決まったらここを変えるだけで全ページに反映されます。
-export const SITE_TITLE = 'サイト名（仮）';
+export const SITE_TITLE = 'Que Sera Notes';
 export const SITE_TAGLINE = '暮らしと学びと、はたらくこと。';
 export const SITE_DESCRIPTION =
   '海外生活・教育・キャリア・AI/Webマーケティングについて書く個人ブログ兼ポートフォリオ。';

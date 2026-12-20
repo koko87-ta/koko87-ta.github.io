@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { AUTHOR_NAME } from '../consts';
+import portrait from '../assets/bali-sunset-beach.jpg';
 // ⚠ 本名・勤務先の社名・顔写真・住所など、公開してよいか迷う情報は書かないでください。
 const skills = ['SEO / コンテンツ設計', 'Webマーケティング', 'GA4 / Search Console', 'AI活用', '教育・研修'];
 const timeline = [
@@ -12,7 +14,7 @@ const timeline = [
 <BaseLayout title="About" description={`${AUTHOR_NAME}のプロフィールと経歴。`}>
   <section class="section">
     <div class="wrap about-grid">
-      <div class="photo-placeholder portrait">PHOTO</div>
+      <figure class="portrait"><Image src={portrait} alt="夕暮れのバリ島のビーチ" width={540} /><figcaption>Bali, Indonesia</figcaption></figure>
       <div>
         <p class="eyebrow">About</p>
         <h1>{AUTHOR_NAME}</h1>
@@ -29,7 +31,9 @@ const timeline = [
 </BaseLayout>
 <style>
   .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .portrait { aspect-ratio: 3 / 4; position: sticky; top: 6rem; }
+  .portrait { position: sticky; top: 6rem; margin: 0; max-width: 18rem; }
+  .portrait :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  figcaption { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--muted); margin-top: 0.6rem; }
   .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .timeline { display: grid; grid-template-columns: max-content 1fr; gap: 0.75rem 1.5rem; margin: 0; }
   .timeline dt { color: var(--green-soft); font-size: 0.85rem; font-variant-numeric: tabular-nums; padding-top: 0.15rem; }

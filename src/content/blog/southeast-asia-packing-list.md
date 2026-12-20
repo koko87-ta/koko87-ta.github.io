@@ -4,6 +4,8 @@ description: '東南アジアの2つの国に計4年住んだ経験から、日�
 pubDate: 2026-12-07
 category: 'overseas-life'
 tags: ['東南アジア', '持ち物', '海外生活', '旅行準備']
+heroImage: '../../assets/blog/southeast-asia-scooter.jpg'
+heroAlt: '東南アジアの街をバイクで走る後ろ姿'
 draft: false
 ---
 

@@ -4,8 +4,6 @@ description: 'タイとバリにそれぞれ1ヶ月滞在したときの荷物�
 pubDate: 2026-12-07
 category: 'overseas-life'
 tags: ['タイ', 'バリ島', '持ち物', 'ミニマリスト', '旅行準備']
-heroImage: '../../assets/blog/bali-waterfall.jpg'
-heroAlt: 'バリ島の森の中にある滝'
 draft: false
 ---
 
@@ -31,8 +29,6 @@ draft: false
 ### 2. パソコン
 
 1ヶ月の滞在中も、パソコンは欠かせませんでした。これだけは現地で代わりを買うわけにいかないので、必ず持っていくものです。リュックに入れるなら、クッション入りのケースに入れておくと安心です。
-
-![バリのカフェで、スムージーボウルとパソコン](../../assets/blog/bali-smoothie-bowl-laptop.jpg)
 
 ### 3. 水着
 

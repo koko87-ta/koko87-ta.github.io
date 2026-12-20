@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import CategoryNav from '../CategoryNav.astro';
+import { categoryLabel, categoryDescription } from '../../consts';
+import { getPosts } from '../../lib/posts';
+import { UI, type Lang } from '../../i18n';
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = UI[lang];
+const label = categoryLabel(slug, lang);
+const desc = categoryDescription(slug, lang);
+const posts = (await getPosts(lang)).filter((p) => p.data.category === slug);
+---
+<BaseLayout title={label} description={t.categoryDescription(label, desc)}>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Category</p>
+      <h1>{label}</h1>
+      <p class="lead">{desc}</p>
+      <CategoryNav current={slug} />
+      {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="muted">{t.categoryEmpty}</p>}
+    </div>
+  </section>
+</BaseLayout>
+<style>.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem 2rem; }</style>

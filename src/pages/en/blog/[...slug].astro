@@ -1,0 +1,14 @@
+---
+import PostPage from '../../../components/pages/PostPage.astro';
+import { getPosts } from '../../../lib/posts';
+export async function getStaticPaths() {
+  const [posts, ja] = await Promise.all([getPosts('en'), getPosts('ja')]);
+  const jaIds = new Set(ja.map((p) => p.id));
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, altHref: jaIds.has(post.id) ? `/blog/${post.id}/` : null },
+  }));
+}
+const { post, altHref } = Astro.props;
+---
+<PostPage lang="en" post={post} altHref={altHref} />

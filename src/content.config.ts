@@ -23,6 +23,11 @@ const blog = defineCollection({
     }),
 });
 
+const blogEn = defineCollection({
+  loader: glob({ base: './src/content/blog-en', pattern: '**/*.{md,mdx}' }),
+  schema: blog.schema,
+});
+
 const works = defineCollection({
   loader: glob({ base: './src/content/works', pattern: '**/*.{md,mdx}' }),
   schema: ({ image }) =>
@@ -40,4 +45,4 @@ const works = defineCollection({
     }),
 });
 
-export const collections = { blog, works };
+export const collections = { blog, blogEn, works };

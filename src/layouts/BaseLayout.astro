@@ -2,19 +2,22 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_LANG } from '../consts';
+import { getLang, switchLang, UI } from '../i18n';
 type Props = import('astro').ComponentProps<typeof BaseHead>;
 const props = Astro.props;
+const lang = getLang(Astro.url.pathname);
+// もう一方の言語の同じページ。null = 対応するページがない（そのときは相手言語のトップへ）
+const altHref = props.altHref === undefined ? switchLang(Astro.url.pathname) : props.altHref;
 ---
 <!doctype html>
-<html lang={SITE_LANG}>
+<html lang={UI[lang].htmlLang}>
   <head>
-    <BaseHead {...props} />
+    <BaseHead {...props} altHref={altHref} />
     <slot name="head" />
   </head>
   <body>
-    <a href="#main" class="sr-only">本文へスキップ</a>
-    <Header />
+    <a href="#main" class="sr-only">{UI[lang].skip}</a>
+    <Header altHref={altHref} />
     <main id="main"><slot /></main>
     <Footer />
   </body>

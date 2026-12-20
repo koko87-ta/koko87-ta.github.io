@@ -1,11 +1,13 @@
 ---
-import { CATEGORIES } from '../consts';
+import { CATEGORIES, categoryLabel } from '../consts';
+import { getLang, withLang, UI } from '../i18n';
 interface Props { current?: string }
 const { current } = Astro.props;
+const lang = getLang(Astro.url.pathname);
 ---
-<nav class="cats" aria-label="カテゴリー">
-  <a href="/blog/" aria-current={!current ? 'page' : undefined}>すべて</a>
-  {CATEGORIES.map((c) => <a href={`/blog/category/${c.slug}/`} aria-current={current === c.slug ? 'page' : undefined}>{c.label}</a>)}
+<nav class="cats" aria-label={UI[lang].categoriesLabel}>
+  <a href={withLang(lang, '/blog/')} aria-current={!current ? 'page' : undefined}>{UI[lang].allCategories}</a>
+  {CATEGORIES.map((c) => <a href={withLang(lang, `/blog/category/${c.slug}/`)} aria-current={current === c.slug ? 'page' : undefined}>{categoryLabel(c.slug, lang)}</a>)}
 </nav>
 <style>
   .cats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 3rem; }

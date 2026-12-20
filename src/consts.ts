@@ -1,4 +1,7 @@
 // サイト全体の設定。サイト名が決まったらここを変えるだけで全ページに反映されます。
+// 言語ごとの文言（キャッチコピーやボタンの文字）は src/i18n.ts にあります。
+import type { Lang } from './i18n';
+
 export const SITE_TITLE = 'Que Sera Notes';
 export const SITE_TAGLINE = '暮らしと学びと、はたらくこと。';
 export const SITE_DESCRIPTION =
@@ -12,16 +15,27 @@ export const GSC_VERIFICATION = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
 
 // ブログカテゴリー。slug は URL（/blog/category/<slug>/）に使われます。
 export const CATEGORIES = [
-  { slug: 'overseas-life', label: '海外生活・旅行', description: '海外での暮らしや旅の記録。' },
-  { slug: 'learning', label: '教育・学び', description: '教育や学び続けることについて。' },
-  { slug: 'career', label: 'キャリア・働き方', description: '転職・業務委託・これからの働き方。' },
-  { slug: 'ai-marketing', label: 'AI・Webマーケティング', description: 'AI活用とSEO・Webマーケティングの実践。' },
+  { slug: 'overseas-life', label: '海外生活・旅行', description: '海外での暮らしや旅の記録。',
+    labelEn: 'Life Abroad & Travel', descriptionEn: 'Living and traveling overseas.' },
+  { slug: 'learning', label: '教育・学び', description: '教育や学び続けることについて。',
+    labelEn: 'Education & Learning', descriptionEn: 'Teaching, and learning for life.' },
+  { slug: 'career', label: 'キャリア・働き方', description: '転職・業務委託・これからの働き方。',
+    labelEn: 'Career & Work', descriptionEn: 'Career changes, freelancing, and new ways of working.' },
+  { slug: 'ai-marketing', label: 'AI・Webマーケティング', description: 'AI活用とSEO・Webマーケティングの実践。',
+    labelEn: 'AI & Web Marketing', descriptionEn: 'Putting AI, SEO, and web marketing into practice.' },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
-export const categoryLabel = (slug: string) =>
-  CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
+export const categoryLabel = (slug: string, lang: Lang = 'ja') => {
+  const c = CATEGORIES.find((c) => c.slug === slug);
+  return c ? (lang === 'en' ? c.labelEn : c.label) : slug;
+};
+export const categoryDescription = (slug: string, lang: Lang = 'ja') => {
+  const c = CATEGORIES.find((c) => c.slug === slug);
+  return c ? (lang === 'en' ? c.descriptionEn : c.description) : '';
+};
 
+// メニュー。href は日本語版のURL（英語版では自動で /en/ が付く）
 export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },

@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import { SITE_TITLE, CATEGORIES, NOTE_URL, NOTE_NAME, categoryLabel, categoryDescription } from '../../consts';
+import { getPosts, getWorks } from '../../lib/posts';
+import { withLang, UI, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const posts = (await getPosts(lang)).slice(0, 3);
+const works = (await getWorks()).slice(0, 2);
+const year = new Date().getFullYear();
+const [first, ...rest] = SITE_TITLE.split(' ');
+---
+<BaseLayout>
+  <!-- 表紙：雑誌のカバーのような深緑のエリア -->
+  <section class="cover">
+    <div class="wrap">
+      <p class="issue"><span>Journal &amp; Portfolio</span><span>Vol.01 — {year}</span></p>
+      <div class="cover-grid">
+        <div class="masthead">
+          <h1 class="title" aria-label={SITE_TITLE}><span>{first}</span><span>{rest.join(' ')}</span></h1>
+          <p class="tagline">{t.tagline}</p>
+          <p class="desc">{t.description}</p>
+          <p class="actions"><a class="btn on-dark" href={withLang(lang, "/blog/")}>{t.readBlog}</a> <a class="btn on-dark ghost" href={withLang(lang, "/works/")}>{t.seeWorks}</a></p>
+        </div>
+        <nav class="contents" aria-label={t.contents}>
+          <p class="contents-label">Contents</p>
+          <ol>
+            {CATEGORIES.map((c, i) => (
+              <li>
+                <a href={withLang(lang, `/blog/category/${c.slug}/`)}>
+                  <span class="no">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="t">{categoryLabel(c.slug, lang)}</span>
+                  <span class="d">{categoryDescription(c.slug, lang)}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row"><div><p class="eyebrow">Latest</p><h2>{t.latest}</h2></div><a href={withLang(lang, "/blog/")}>{t.seeAll}</a></div>
+      {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="empty">{t.noPosts}</p>}
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="head-row"><div><p class="eyebrow">Works</p><h2>{t.works}</h2></div><a href={withLang(lang, "/works/")}>{t.seeAll}</a></div>
+      {works.length ? (
+        <ul class="works">{works.map((w, i) => <li><a href={`/works/${w.id}/`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span class="t">{w.data.title}</span><span class="d">{w.data.description}</span></a></li>)}</ul>
+      ) : <p class="empty">{t.noWorks}</p>}
+    </div>
+  </section>
+
+  <!-- note への導線：有料の授業セットや季節の持ち物記事は note に置く -->
+  <section class="section elsewhere">
+    <div class="wrap elsewhere-grid">
+      <div>
+        <p class="eyebrow">{t.noteEyebrow}</p>
+        <h2>{t.noteHeading}</h2>
+      </div>
+      <div>
+        <p class="lead">{t.noteLead(NOTE_NAME)}</p>
+        <p><a class="btn" href={NOTE_URL} rel="noopener" target="_blank">{t.noteButton}</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  /* ---- 表紙 ---- */
+  .cover {
+    background:
+      radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--green) 70%, transparent), transparent 60%),
+      var(--green-deep);
+    color: var(--on-dark);
+    padding-block: clamp(2rem, 5vw, 3rem) clamp(3.5rem, 8vw, 6rem);
+  }
+  .issue {
+    display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 clamp(2.5rem, 7vw, 5rem);
+    padding-bottom: 0.9rem; border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent);
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+  }
+  .cover-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: end; }
+  .title {
+    font-family: 'Didot', 'Bodoni 72', 'Playfair Display', var(--font-serif);
+    font-weight: 400; font-size: clamp(3.4rem, 10.5vw, 8.5rem); line-height: 0.92; letter-spacing: -0.01em;
+    margin: 0 0 2rem; color: var(--on-dark);
+  }
+  .title::after { display: none; }
+  .title span { display: block; }
+  .title span + span { font-style: italic; color: var(--accent); padding-left: 0.6em; }
+  .tagline { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.6vw, 1.7rem); letter-spacing: 0.08em; margin: 0 0 1rem; }
+  .desc { color: color-mix(in srgb, var(--on-dark) 70%, transparent); font-size: 0.92rem; max-width: 32rem; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+
+  .contents-label { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem; }
+  .contents ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent); }
+  .contents li { border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent); }
+  .contents a {
+    display: grid; grid-template-columns: 3rem 1fr; column-gap: 0.5rem; padding: 1.1rem 0.25rem;
+    color: var(--on-dark); text-decoration: none; transition: padding 0.25s, background 0.25s;
+  }
+  .contents a:hover { padding-left: 0.9rem; background: color-mix(in srgb, var(--on-dark) 6%, transparent); }
+  .contents .no { grid-row: span 2; font-family: 'Didot', 'Bodoni 72', var(--font-serif); font-style: italic; font-size: 1.6rem; line-height: 1.2; color: var(--accent); }
+  .contents .t { font-family: var(--font-serif); font-size: 1.05rem; letter-spacing: 0.06em; }
+  .contents .d { font-size: 0.8rem; color: color-mix(in srgb, var(--on-dark) 60%, transparent); line-height: 1.7; }
+
+  /* ---- 中身 ---- */
+  .section h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2.5rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--ink); }
+  .head-row > a { font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem 2rem; }
+  .empty { font-family: var(--font-serif); color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+  .dark { background: var(--green-deep); color: var(--on-dark); }
+  .dark h2 { color: var(--on-dark); }
+  .dark .eyebrow { color: var(--accent); }
+  .dark .head-row { border-bottom-color: color-mix(in srgb, var(--on-dark) 40%, transparent); }
+  .dark .head-row > a { color: var(--accent); }
+  .dark .empty { color: color-mix(in srgb, var(--on-dark) 60%, transparent); }
+  .works { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+  .works a { display: grid; gap: 0.5rem; padding: 0 0 1.5rem; border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 25%, transparent); color: var(--on-dark); text-decoration: none; }
+  .works .no { font-family: 'Didot', 'Bodoni 72', var(--font-serif); font-style: italic; font-size: 2rem; color: var(--accent); line-height: 1; }
+  .works .t { font-family: var(--font-serif); font-size: 1.2rem; }
+  .works a:hover .t { color: var(--accent); }
+  .works .d { font-size: 0.85rem; color: color-mix(in srgb, var(--on-dark) 65%, transparent); }
+
+  .elsewhere-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem 4rem; align-items: start; padding-top: 2rem; border-top: 2px solid var(--ink); }
+  .elsewhere .lead { margin-top: 0; }
+  .section.elsewhere h2 { font-size: clamp(1.5rem, 3vw, 2rem); white-space: nowrap; }
+  @media (max-width: 52rem) { .cover-grid, .elsewhere-grid { grid-template-columns: 1fr; align-items: start; } }
+  @media (max-width: 30rem) { .issue span:last-child { display: none; } }
+</style>

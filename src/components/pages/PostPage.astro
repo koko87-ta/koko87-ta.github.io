@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../FormattedDate.astro';
+import { SITE_TITLE, AUTHOR_NAME, categoryLabel } from '../../consts';
+import { withLang, UI, type Lang } from '../../i18n';
+interface Props {
+  lang: Lang;
+  post: CollectionEntry<'blog'> | CollectionEntry<'blogEn'>;
+  altHref: string | null; // もう一方の言語版の記事（なければ null）
+}
+const { lang, post, altHref } = Astro.props;
+const t = UI[lang];
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, category, tags, heroImage, heroAlt } = post.data;
+
+// 構造化データ（検索エンジンに「これはブログ記事です」と正確に伝える）
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  inLanguage: t.htmlLang,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  author: { '@type': 'Person', name: AUTHOR_NAME },
+  publisher: { '@type': 'Organization', name: SITE_TITLE },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<BaseLayout title={title} description={description} type="article" publishedTime={pubDate} image={heroImage?.src} altHref={altHref}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="section">
+    <header class="narrow head">
+      <p class="eyebrow"><a href={withLang(lang, `/blog/category/${category}/`)}>{categoryLabel(category, lang)}</a></p>
+      <h1>{title}</h1>
+      <p class="muted date"><FormattedDate date={pubDate} />{updatedDate && <> （{t.updated} <FormattedDate date={updatedDate} />）</>}</p>
+    </header>
+    {heroImage && <div class="wrap hero"><Image src={heroImage} alt={heroAlt ?? ''} width={1200} /></div>}
+    <div class="narrow prose"><Content /></div>
+    {tags.length > 0 && <div class="narrow tags">{tags.map((tag) => <span class="tag">#{tag}</span>)}</div>}
+    <div class="narrow back"><a href={withLang(lang, '/blog/')}>{t.backToBlog}</a></div>
+  </article>
+</BaseLayout>
+<style>
+  .head { text-align: center; margin-bottom: 3rem; }
+  .head .eyebrow a { color: inherit; text-decoration: none; }
+  .date { font-size: 0.85rem; }
+  .hero { margin-bottom: 3rem; }
+  /* 小さい写真は引き伸ばさず、中央に原寸（最大高さあり）で表示 */
+  .hero :global(img) { width: auto; max-width: 100%; max-height: 32rem; height: auto; margin-inline: auto; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 3rem; }
+  .back { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+</style>

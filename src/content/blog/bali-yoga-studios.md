@@ -4,8 +4,6 @@ description: 'バリ島に1ヶ月滞在して、ウブドとウルワツで何�
 pubDate: 2026-12-08
 category: 'overseas-life'
 tags: ['バリ島', 'ウブド', 'ヨガ', '海外旅行']
-heroImage: '../../assets/blog/bali-beach.jpg'
-heroAlt: '木々の間から見えるバリ島の海とビーチ'
 draft: false
 ---
 

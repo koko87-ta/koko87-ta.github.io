@@ -1,29 +1,9 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PostCard from '../../../components/PostCard.astro';
-import CategoryNav from '../../../components/CategoryNav.astro';
+import CategoryPage from '../../../components/pages/CategoryPage.astro';
 import { CATEGORIES } from '../../../consts';
-import { getPosts } from '../../../lib/posts';
-
 // カテゴリーごとのページを、ビルド時にまとめて生成する
-export async function getStaticPaths() {
-  const posts = await getPosts();
-  return CATEGORIES.map((c) => ({
-    params: { category: c.slug },
-    props: { cat: c, posts: posts.filter((p) => p.data.category === c.slug) },
-  }));
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.slug } }));
 }
-const { cat, posts } = Astro.props;
 ---
-<BaseLayout title={cat.label} description={`「${cat.label}」の記事一覧。${cat.description}`}>
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">Category</p>
-      <h1>{cat.label}</h1>
-      <p class="lead">{cat.description}</p>
-      <CategoryNav current={cat.slug} />
-      {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="muted">このカテゴリーの記事は準備中です。</p>}
-    </div>
-  </section>
-</BaseLayout>
-<style>.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem 2rem; }</style>
+<CategoryPage lang="ja" slug={Astro.params.category} />

@@ -11,7 +11,7 @@ const { work } = Astro.props;
 const { Content } = await render(work);
 const { title, description, role, tools, url, cover, coverAlt } = work.data;
 ---
-<BaseLayout title={title} description={description} image={cover?.src}>
+<BaseLayout title={title} description={description} image={cover?.src} altHref={null}>
   <article class="section">
     <header class="narrow">
       <p class="eyebrow">Works</p>

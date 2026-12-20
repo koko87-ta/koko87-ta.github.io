@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR_NAME, NOTE_URL, NOTE_NAME } from '../../consts';
+import type { Lang } from '../../i18n';
+import portrait from '../../assets/halong-bay.jpg';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// ⚠ 本名・勤務先の学校名・顔がはっきり写った写真・住所など、公開してよいか迷う情報は書かないでください。
+const C = {
+  ja: {
+    description: `${AUTHOR_NAME}のプロフィールと経歴。元・小学校の先生。旅とAIで学び直し中。`,
+    alt: 'ベトナム・ハロン湾を見下ろす展望台から海を眺める後ろ姿',
+    lead: [
+      '元・小学校の先生です。国内の公立小学校、東南アジアの日本人学校、インターナショナルスクールで教えたあと、2026年7月に教員を退職して日本に帰ってきました。',
+      'いまは教室の外で、旅とAIを使って学び直し中。先生には戻らないけれど、“教える”ことはやっぱり好きです。このサイトでは、海外での暮らし、学び、これからの働き方について書いています。',
+    ],
+    skillsTitle: 'できること',
+    skills: ['授業づくり・教材づくり', '国際的な環境での教育', 'AI活用（ChatGPT / Claude）', 'ブログ・note運営', 'SEO / コンテンツ設計'],
+    timelineTitle: '経歴',
+    timeline: [
+      { period: 'いま', text: '旅とAIを使って学び直し中。このサイトとnoteで発信' },
+      { period: '2026年7月', text: '教員を退職して帰国' },
+      { period: '', text: 'インターナショナルスクールで教える' },
+      { period: '', text: '東南アジアの日本人学校（小学部）で教える。東南アジアでの暮らしは計4年' },
+      { period: '', text: '国内の公立小学校で教える' },
+    ],
+    likesTitle: '好きなこと',
+    likes: '旅（荷物はどんどん減っていく派）、ヨガ（10年ほど）、旅先で授業のネタを探すこと。',
+    contactTitle: 'お問い合わせ',
+    contact: `お仕事のご相談やご連絡は、note「${NOTE_NAME}」からお願いします。`,
+    contactLink: 'noteを見る ↗',
+  },
+  en: {
+    description: `About ${AUTHOR_NAME}: a former elementary school teacher, now relearning through travel and AI.`,
+    alt: 'Seen from behind, looking out over Ha Long Bay, Vietnam, from a viewpoint',
+    lead: [
+      'I’m a former elementary school teacher. I taught at a public school in Japan, at a Japanese school in Southeast Asia, and at an international school, then left teaching and moved back to Japan in July 2026.',
+      'These days I’m learning again outside the classroom, through travel and AI. I won’t go back to teaching, but I still love helping people learn. Here I write about life abroad, education, and new ways of working.',
+    ],
+    skillsTitle: 'What I do',
+    skills: ['Lesson & material design', 'Teaching in international settings', 'Using AI (ChatGPT / Claude)', 'Blogging', 'SEO & content strategy'],
+    timelineTitle: 'Background',
+    timeline: [
+      { period: 'Now', text: 'Learning again through travel and AI; writing here and on note' },
+      { period: 'Jul 2026', text: 'Left teaching and moved back to Japan' },
+      { period: '', text: 'Taught at an international school' },
+      { period: '', text: 'Taught at a Japanese school abroad (elementary division); four years living in Southeast Asia in total' },
+      { period: '', text: 'Taught at a public elementary school in Japan' },
+    ],
+    likesTitle: 'Things I love',
+    likes: 'Traveling light (my bag gets smaller every trip), yoga (about ten years), and spotting lesson ideas while traveling.',
+    contactTitle: 'Contact',
+    contact: `For work inquiries, please reach me through my Japanese blog on note, “${NOTE_NAME}”.`,
+    contactLink: 'Visit note ↗',
+  },
+}[lang];
+---
+<BaseLayout title="About" description={C.description}>
+  <section class="section">
+    <div class="wrap about-grid">
+      <figure class="portrait"><Image src={portrait} alt={C.alt} width={720} /><figcaption>Ha Long Bay, Vietnam</figcaption></figure>
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>{AUTHOR_NAME}</h1>
+        {C.lead.map((p) => <p class="lead">{p}</p>)}
+        <h2>{C.skillsTitle}</h2>
+        <ul class="skills">{C.skills.map((s) => <li class="tag">{s}</li>)}</ul>
+        <h2>{C.timelineTitle}</h2>
+        <ol class="timeline">{C.timeline.map((t) => <li><span class="period">{t.period}</span><span class="text">{t.text}</span></li>)}</ol>
+        <h2>{C.likesTitle}</h2>
+        <p>{C.likes}</p>
+        <h2>{C.contactTitle}</h2>
+        <p>{C.contact}</p>
+        <p><a class="btn" href={NOTE_URL} rel="noopener" target="_blank">{C.contactLink}</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .portrait { position: sticky; top: 6rem; margin: 0; }
+  .portrait :global(img) { width: 100%; height: auto; }
+  figcaption { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--muted); margin-top: 0.6rem; }
+  .lead + .lead { margin-top: 0; }
+  .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  /* 経歴：新しい順。縦線でつないだ年表 */
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 1.25rem 0.75rem; display: grid; gap: 0.1rem; }
+  .timeline li::before { content: ''; position: absolute; left: calc(-1.25rem - 6px); top: 0.6rem; width: 10px; height: 10px; border-radius: 50%; background: var(--kinari); border: 2px solid var(--green); }
+  .timeline li:first-child::before { background: var(--green); }
+  .period { color: var(--green-soft); font-size: 0.8rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; min-height: 0.2rem; }
+  @media (max-width: 48rem) { .about-grid { grid-template-columns: 1fr; } .portrait { position: static; max-width: 24rem; } }
+</style>

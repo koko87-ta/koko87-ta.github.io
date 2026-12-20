@@ -1,12 +1,14 @@
 ---
 import { SITE_TITLE, AUTHOR_NAME, NAV, NOTE_URL } from '../consts';
+import { getLang, withLang } from '../i18n';
+const lang = getLang(Astro.url.pathname);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap inner">
     <p class="name">{SITE_TITLE}</p>
     <ul>
-      {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      {NAV.map((item) => <li><a href={withLang(lang, item.href)}>{item.label}</a></li>)}
       <li><a href="/rss.xml">RSS</a></li>
       <li><a href={NOTE_URL} rel="noopener" target="_blank">note ↗</a></li>
     </ul>

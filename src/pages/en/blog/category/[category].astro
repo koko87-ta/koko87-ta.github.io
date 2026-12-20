@@ -1,0 +1,9 @@
+---
+import CategoryPage from '../../../../components/pages/CategoryPage.astro';
+import { CATEGORIES } from '../../../../consts';
+// カテゴリーごとのページを、ビルド時にまとめて生成する
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.slug } }));
+}
+---
+<CategoryPage lang="en" slug={Astro.params.category} />

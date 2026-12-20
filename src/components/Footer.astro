@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE, AUTHOR_NAME, NAV } from '../consts';
+import { SITE_TITLE, AUTHOR_NAME, NAV, NOTE_URL } from '../consts';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -8,6 +8,7 @@ const year = new Date().getFullYear();
     <ul>
       {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       <li><a href="/rss.xml">RSS</a></li>
+      <li><a href={NOTE_URL} rel="noopener" target="_blank">note ↗</a></li>
     </ul>
     <p class="copy">&copy; {year} {AUTHOR_NAME}</p>
   </div>

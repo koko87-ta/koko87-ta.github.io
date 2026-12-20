@@ -28,3 +28,8 @@ export const NAV = [
   { href: '/blog/', label: 'Blog' },
   { href: '/works/', label: 'Works' },
 ];
+
+// 外部サイト。note は「有料の授業セット・季節の持ち物記事・新しい読者の入口」、
+// じっくり書く記事はこのサイトが本拠地、という役割分担。
+export const NOTE_URL = 'https://note.com/lo_trip_ve';
+export const NOTE_NAME = '教室の外の授業ノート';

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, CATEGORIES } from '../consts';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, CATEGORIES, NOTE_URL, NOTE_NAME } from '../consts';
 import { getPosts, getWorks } from '../lib/posts';
 const posts = (await getPosts()).slice(0, 3);
 const works = (await getWorks()).slice(0, 2);
@@ -51,6 +51,20 @@ const [first, ...rest] = SITE_TITLE.split(' ');
       {works.length ? (
         <ul class="works">{works.map((w, i) => <li><a href={`/works/${w.id}/`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span class="t">{w.data.title}</span><span class="d">{w.data.description}</span></a></li>)}</ul>
       ) : <p class="empty">実績を準備中です。</p>}
+    </div>
+  </section>
+
+  <!-- note への導線：有料の授業セットや季節の持ち物記事は note に置く -->
+  <section class="section elsewhere">
+    <div class="wrap elsewhere-grid">
+      <div>
+        <p class="eyebrow">Also on note</p>
+        <h2>noteでも書いています</h2>
+      </div>
+      <div>
+        <p class="lead">授業でそのまま使えるワークシート（有料）や、季節の旅の持ち物リストなど、気軽に読める記事は note「{NOTE_NAME}」で公開しています。</p>
+        <p><a class="btn" href={NOTE_URL} rel="noopener" target="_blank">noteを見る ↗</a></p>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -113,6 +127,9 @@ const [first, ...rest] = SITE_TITLE.split(' ');
   .works a:hover .t { color: var(--accent); }
   .works .d { font-size: 0.85rem; color: color-mix(in srgb, var(--on-dark) 65%, transparent); }
 
-  @media (max-width: 52rem) { .cover-grid { grid-template-columns: 1fr; align-items: start; } }
+  .elsewhere-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem 4rem; align-items: start; padding-top: 2rem; border-top: 2px solid var(--ink); }
+  .elsewhere .lead { margin-top: 0; }
+  .section.elsewhere h2 { font-size: clamp(1.5rem, 3vw, 2rem); white-space: nowrap; }
+  @media (max-width: 52rem) { .cover-grid, .elsewhere-grid { grid-template-columns: 1fr; align-items: start; } }
   @media (max-width: 30rem) { .issue span:last-child { display: none; } }
 </style>

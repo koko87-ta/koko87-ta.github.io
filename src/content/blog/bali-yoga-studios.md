@@ -3,6 +3,8 @@ title: 'ヨガ歴10年の私が、バリ1ヶ月で通いつめたヨガスタジ
 description: 'バリ島に1ヶ月滞在して、ウブドとウルワツで何度も通ったヨガスタジオから本当によかった3つを紹介。アルケミーとヨガバーンの違い、持ち物もまとめました。'
 pubDate: 2026-12-08
 category: 'overseas-life'
+heroImage: '../../assets/blog/bali-ubud-rice-field.jpg'
+heroAlt: 'ウブドの緑の田んぼと小さな石の祠、奥にヤシの木'
 tags: ['バリ島', 'ウブド', 'ヨガ', '海外旅行']
 draft: false
 ---

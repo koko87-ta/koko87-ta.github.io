@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { AUTHOR_NAME, NOTE_URL, NOTE_NAME } from '../../consts';
+import { AUTHOR_NAME, NOTE_URL, NOTE_NAME, MEDIUM_URL, MEDIUM_NAME } from '../../consts';
 import type { Lang } from '../../i18n';
 import portrait from '../../assets/halong-bay.jpg';
 interface Props { lang: Lang }
@@ -19,7 +19,7 @@ const C = {
     skills: ['授業づくり・教材づくり', '国際的な環境での教育', 'AI活用（ChatGPT / Claude）', 'ブログ・note運営', 'SEO / コンテンツ設計'],
     timelineTitle: '経歴',
     timeline: [
-      { period: 'いま', text: '旅とAIを使って学び直し中。このサイトとnoteで発信' },
+      { period: 'いま', text: '旅とAIを使って学び直し中。このサイト・note・Mediumで発信' },
       { period: '2026年7月', text: '教員を退職して帰国' },
       { period: '', text: 'インターナショナルスクールで教える' },
       { period: '', text: '東南アジアの日本人学校（小学部）で教える。東南アジアでの暮らしは計4年' },
@@ -27,6 +27,11 @@ const C = {
     ],
     likesTitle: '好きなこと',
     likes: '旅（荷物はどんどん減っていく派）、ヨガ（10年ほど）、旅先で授業のネタを探すこと。',
+    elsewhereTitle: 'ほかの場所でも',
+    elsewhere: [
+      { name: `note「${NOTE_NAME}」`, text: '日本語。授業で使えるワークシートや、季節の旅の持ち物リストなど。', href: NOTE_URL },
+      { name: `Medium「${MEDIUM_NAME}」`, text: '英語。海外から日本を旅する人に向けた、日本の旅と文化の話。', href: MEDIUM_URL },
+    ],
     contactTitle: 'お問い合わせ',
     contact: `お仕事のご相談やご連絡は、note「${NOTE_NAME}」からお願いします。`,
     contactLink: 'noteを見る ↗',
@@ -42,7 +47,7 @@ const C = {
     skills: ['Lesson & material design', 'Teaching in international settings', 'Using AI (ChatGPT / Claude)', 'Blogging', 'SEO & content strategy'],
     timelineTitle: 'Background',
     timeline: [
-      { period: 'Now', text: 'Learning again through travel and AI; writing here and on note' },
+      { period: 'Now', text: 'Learning again through travel and AI; writing here, on note, and on Medium' },
       { period: 'Jul 2026', text: 'Left teaching and moved back to Japan' },
       { period: '', text: 'Taught at an international school' },
       { period: '', text: 'Taught at a Japanese school abroad (elementary division); four years living in Southeast Asia in total' },
@@ -50,6 +55,11 @@ const C = {
     ],
     likesTitle: 'Things I love',
     likes: 'Traveling light (my bag gets smaller every trip), yoga (about ten years), and spotting lesson ideas while traveling.',
+    elsewhereTitle: 'Elsewhere',
+    elsewhere: [
+      { name: `note — ${NOTE_NAME}`, text: 'In Japanese: classroom worksheets and seasonal travel packing lists.', href: NOTE_URL },
+      { name: `Medium — ${MEDIUM_NAME}`, text: 'In English: travel and culture in Japan, for visitors from abroad.', href: MEDIUM_URL },
+    ],
     contactTitle: 'Contact',
     contact: `For work inquiries, please reach me through my Japanese blog on note, “${NOTE_NAME}”.`,
     contactLink: 'Visit note ↗',
@@ -70,6 +80,8 @@ const C = {
         <ol class="timeline">{C.timeline.map((t) => <li><span class="period">{t.period}</span><span class="text">{t.text}</span></li>)}</ol>
         <h2>{C.likesTitle}</h2>
         <p>{C.likes}</p>
+        <h2>{C.elsewhereTitle}</h2>
+        <ul class="elsewhere">{C.elsewhere.map((e) => <li><a href={e.href} rel="noopener" target="_blank">{e.name} ↗</a><span>{e.text}</span></li>)}</ul>
         <h2>{C.contactTitle}</h2>
         <p>{C.contact}</p>
         <p><a class="btn" href={NOTE_URL} rel="noopener" target="_blank">{C.contactLink}</a></p>
@@ -90,5 +102,9 @@ const C = {
   .timeline li::before { content: ''; position: absolute; left: calc(-1.25rem - 6px); top: 0.6rem; width: 10px; height: 10px; border-radius: 50%; background: var(--kinari); border: 2px solid var(--green); }
   .timeline li:first-child::before { background: var(--green); }
   .period { color: var(--green-soft); font-size: 0.8rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; min-height: 0.2rem; }
+  .elsewhere { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+  .elsewhere li { display: grid; gap: 0.15rem; }
+  .elsewhere a { font-weight: 600; }
+  .elsewhere span { color: var(--muted); font-size: 0.9rem; }
   @media (max-width: 48rem) { .about-grid { grid-template-columns: 1fr; } .portrait { position: static; max-width: 24rem; } }
 </style>

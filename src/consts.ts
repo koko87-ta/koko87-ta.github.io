@@ -47,3 +47,6 @@ export const NAV = [
 // じっくり書く記事はこのサイトが本拠地、という役割分担。
 export const NOTE_URL = 'https://note.com/lo_trip_ve';
 export const NOTE_NAME = '教室の外の授業ノート';
+// Medium は英語で、海外から日本を旅する人向けの記事。
+export const MEDIUM_URL = 'https://medium.com/@koko87-ta';
+export const MEDIUM_NAME = 'Koko’s Japan';

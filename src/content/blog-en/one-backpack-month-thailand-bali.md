@@ -1,12 +1,12 @@
 ---
-title: 'One Month, One Backpack: What I Actually Used in Thailand and Bali'
-description: 'A month each in Thailand and Bali with one backpack: what I brought and actually used, what I bought locally, and what I didn’t need.'
+title: 'One Month, Light Luggage: What I Actually Used in Thailand and Bali'
+description: 'A month each in Thailand and Bali with a small suitcase and a backpack: what I brought and actually used, what I bought locally, and what I didn’t need.'
 pubDate: 2026-12-07
 category: 'overseas-life'
 tags: ['Thailand', 'Bali', 'packing', 'minimalism']
 ---
 
-I spent a month each in Thailand and Bali. When people hear “a month,” they picture a big suitcase — but all I had was **one backpack**.
+I spent a month each in Thailand and Bali. When people hear “a month,” they picture piles of luggage — but all I had was **a suitcase small enough to fit at my scooter’s feet, and a backpack**.
 
 Honestly, the only things I brought from home that I truly used were sunscreen and my laptop. Here’s what I packed, what I bought there, and what I didn’t need.
 
@@ -50,6 +50,12 @@ These are cheap locally. Liquids are heavy, so leaving them out makes your bag m
 ### Makeup
 
 I didn’t need it. It’s hot and you sweat, and leaving my makeup behind was a big part of traveling light.
+
+## Getting around by rented scooter
+
+I rented a scooter and got around on my own. Even my suitcase fit in the footwell. Packing light makes getting around so much easier.
+
+![The handlebars and speedometer of my rented scooter](../../assets/blog/scooter-rental.jpg)
 
 ## Summary
 

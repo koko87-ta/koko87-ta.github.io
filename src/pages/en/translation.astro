@@ -75,6 +75,7 @@ const faqs = [
             <label>The Japanese your AI tool gave you<textarea name="ai_japanese" rows="6" required></textarea></label>
             <label>Anything else? <span class="opt">(optional)</span><textarea name="notes" rows="2"></textarea></label>
             <label class="check"><input type="checkbox" name="agree" value="yes" required /> This is not a document for a government office, a contract, or a legal or medical text.</label>
+            <p class="muted small">See the <a href="/en/privacy/">privacy policy</a> for how I handle your information.</p>
             <button type="submit" class="btn">Send request</button>
           </form>
         </>
@@ -121,5 +122,6 @@ const faqs = [
   .request .check input { margin-top: 0.3rem; }
   .request button { justify-self: start; cursor: pointer; }
   .hp { position: absolute; left: -9999px; }
+  .small { font-size: 0.85rem; margin: 0; }
   @media (max-width: 36rem) { .request .row, .fit { grid-template-columns: 1fr; } }
 </style>

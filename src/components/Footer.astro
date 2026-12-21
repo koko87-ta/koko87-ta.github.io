@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
       <li><a href={NOTE_URL} rel="noopener" target="_blank">note ↗</a></li>
       <li><a href={MEDIUM_URL} rel="noopener" target="_blank">Medium ↗</a></li>
     </ul>
-    <p class="copy">&copy; {year} {AUTHOR_NAME}</p>
+    <p class="copy"><a href={withLang(lang, '/privacy/')}>{lang === 'ja' ? 'プライバシーポリシー' : 'Privacy Policy'}</a> · &copy; {year} {AUTHOR_NAME}</p>
   </div>
 </footer>
 <style>
@@ -24,4 +24,5 @@ const year = new Date().getFullYear();
   a { color: var(--on-dark); opacity: 0.8; text-decoration: none; font-size: 0.85rem; letter-spacing: 0.1em; }
   a:hover { opacity: 1; color: var(--accent); }
   .copy { font-size: 0.75rem; opacity: 0.6; margin: 0; }
+  .copy a { font-size: inherit; }
 </style>

@@ -1,0 +1,97 @@
+---
+// プライバシーポリシー（日英）。アクセス解析・フォーム・外部サービスの扱いを書く。
+// ⚠ 本名・住所・個人のメールアドレスは書かない。
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_TITLE, AUTHOR_NAME, NOTE_URL, NOTE_NAME } from '../../consts';
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const UPDATED = { ja: '2026年12月21日', en: 'December 21, 2026' };
+type Sec = { h: string; p: string[] };
+const C: Record<Lang, { title: string; description: string; intro: string; sections: Sec[]; updatedLabel: string }> = {
+  ja: {
+    title: 'プライバシーポリシー',
+    description: `${SITE_TITLE}のプライバシーポリシー。アクセス解析やフォームで受け取る情報の扱いについて。`,
+    intro: `このページでは、${SITE_TITLE}（https://koko87-ta.github.io/、運営：${AUTHOR_NAME}）で受け取る情報と、その扱いについて説明します。`,
+    updatedLabel: '最終更新',
+    sections: [
+      { h: 'アクセス解析（Google アナリティクス）', p: [
+        'このサイトでは、どのページがどれくらい読まれているかを知るために、Google LLC の「Google アナリティクス」を使っています。Google アナリティクスは Cookie を使い、閲覧したページ、滞在時間、おおよその地域、使っている端末やブラウザなどの情報を集めます。名前やメールアドレスなど、個人を特定する情報は含みません。',
+        '集めた情報は Google のプライバシーポリシーにもとづいて管理されます。くわしくは「<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener" target="_blank">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>」をご覧ください。',
+        '計測を止めたいときは、ブラウザの設定で Cookie を無効にするか、「<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noopener" target="_blank">Google アナリティクス オプトアウト アドオン</a>」を使ってください。',
+      ] },
+      { h: 'フォームで受け取る情報', p: [
+        '英語版の無料翻訳チェックのフォームでは、お名前、メールアドレス、翻訳したい文章などを受け取ります。送信には、フォームサービスの Formspree（Formspree, Inc.、アメリカ）を使っています。',
+        '受け取った情報は、ご依頼への対応と返信のためだけに使い、ご本人の同意なく第三者に渡したり公開したりしません（法令にもとづく場合を除きます）。翻訳の文章は、対応が終わったら削除します。感想をこのサイトに載せるときは、事前に許可をいただき、ファーストネームと国名だけを表示します。',
+      ] },
+      { h: '外部サービスの画像やリンク', p: [
+        'トップページでは、note と Medium の新着記事を、それぞれのサービスの画像とあわせて表示しています。画像は note・Medium のサーバーから読み込まれるため、その際にお使いの端末の情報（IPアドレスなど）がそれぞれのサービスに送られることがあります。',
+        'このサイトから外部のサイトへ移動した先での情報の扱いは、それぞれのサイトの方針にしたがいます。',
+      ] },
+      { h: '免責事項', p: [
+        'このサイトの内容は、できるだけ正確に書くよう努めていますが、正確さや安全性を保証するものではありません。旅行先の料金や営業時間などは変わることがあるので、最新の情報は公式サイトなどでご確認ください。このサイトの情報を使って起きた損害について、責任は負いかねます。',
+      ] },
+      { h: '著作権', p: [
+        'このサイトの文章と写真の著作権は、運営者に帰属します。引用の範囲をこえる無断転載はご遠慮ください。',
+      ] },
+      { h: 'お問い合わせ・改定', p: [
+        `このポリシーについてのお問い合わせは、<a href="${NOTE_URL}" rel="noopener" target="_blank">note「${NOTE_NAME}」</a>からお願いします。`,
+        'このポリシーは、必要に応じて予告なく変更することがあります。変更したときは、このページでお知らせします。',
+      ] },
+    ],
+  },
+  en: {
+    title: 'Privacy Policy',
+    description: `How ${SITE_TITLE} handles analytics data and the information you send through its forms.`,
+    intro: `This page explains what information ${SITE_TITLE} (https://koko87-ta.github.io/, run by ${AUTHOR_NAME}) receives and how it is used.`,
+    updatedLabel: 'Last updated',
+    sections: [
+      { h: 'Analytics (Google Analytics)', p: [
+        'This site uses Google Analytics, a service by Google LLC, to understand which pages are read and how often. Google Analytics uses cookies to collect information such as the pages you view, how long you stay, your approximate region, and your device and browser. It does not include your name, email address, or other information that identifies you.',
+        'This information is handled under Google’s privacy policy. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use its services</a>.',
+        'To opt out, turn off cookies in your browser settings, or use the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics Opt-out Browser Add-on</a>.',
+      ] },
+      { h: 'Information you send through forms', p: [
+        'The free translation check form collects your name, email address, and the text you want checked. Submissions are processed by Formspree (Formspree, Inc., United States).',
+        'I use this information only to handle and reply to your request. I don’t share or publish it without your consent, unless the law requires me to. I delete your text once the request is done. If I share your comment on this site, I ask first and show only your first name and country.',
+      ] },
+      { h: 'Images and links from other services', p: [
+        'The home pages show recent posts from note and Medium with images loaded from their servers. When those images load, your device information (such as your IP address) may be sent to those services.',
+        'When you follow a link to another site, that site’s own policy applies.',
+      ] },
+      { h: 'Disclaimer', p: [
+        'I try to keep the content accurate, but I can’t guarantee it. Prices, opening hours, and other travel details can change, so please check official sources before you go. I’m not responsible for any loss that results from using information on this site.',
+      ] },
+      { h: 'Copyright', p: [
+        'The text and photos on this site belong to the site owner. Please don’t republish them beyond fair quotation.',
+      ] },
+      { h: 'Contact and changes', p: [
+        'For questions about this policy, please use the form on the <a href="/en/translation/">translation check page</a>.',
+        'I may update this policy when needed. Any changes will be posted on this page.',
+      ] },
+    ],
+  },
+};
+const T = C[lang];
+---
+<BaseLayout title={T.title} description={T.description}>
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Privacy</p>
+      <h1>{T.title}</h1>
+      <p class="lead">{T.intro}</p>
+      {T.sections.map((s) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p.map((p) => <p set:html={p} />)}
+        </>
+      ))}
+      <p class="updated">{T.updatedLabel}: {UPDATED[lang]}</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .narrow { max-width: 46rem; }
+  h2 { margin-top: 3rem; font-size: 1.3rem; }
+  .updated { margin-top: 3rem; font-size: 0.85rem; color: var(--muted); }
+</style>

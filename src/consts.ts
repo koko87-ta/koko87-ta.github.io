@@ -50,3 +50,11 @@ export const NOTE_NAME = '教室の外の授業ノート';
 // Medium は英語で、海外から日本を旅する人向けの記事。
 export const MEDIUM_URL = 'https://medium.com/@koko87-ta';
 export const MEDIUM_NAME = 'Koko’s Japan';
+
+// 無料の翻訳チェック（英語→日本語、AI訳を自然な日本語に）。/en/translation/
+// TRANSLATION_FORM_ID は Formspree のフォームID（https://formspree.io/f/xxxx の xxxx）。
+// 空のあいだはフォームを出さず「Requests open soon.」と表示する。
+// 締め切るときは TRANSLATION_OPEN を false にする。
+export const TRANSLATION_FORM_ID = 'xbgyzkyk';
+export const TRANSLATION_OPEN = true;
+export const TRANSLATION_SLOTS = 5;

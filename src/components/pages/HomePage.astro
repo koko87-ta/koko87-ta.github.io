@@ -66,6 +66,7 @@ const [first, ...rest] = SITE_TITLE.split(' ');
         <div class="head-row"><div><p class="eyebrow">On Medium</p><h2>{t.mediumHeading}</h2></div><a href={MEDIUM_URL} rel="noopener" target="_blank">{t.mediumButton}</a></div>
         <p class="lead">{t.mediumLead}</p>
         <FeedList source="medium" lang={lang} />
+        <p class="promo">New: <a href="/en/translation/">free check for your AI-translated Japanese →</a></p>
       </div>
     </section>
   )}
@@ -148,6 +149,7 @@ const [first, ...rest] = SITE_TITLE.split(' ');
   .elsewhere .lead { margin-top: 0; }
   .feed-title { font-size: 1rem; letter-spacing: 0.1em; margin: 3rem 0 1.25rem; }
   .section .lead { max-width: 40rem; }
+  .promo { margin: 0; font-family: var(--font-serif); font-size: 1.05rem; }
   .section.elsewhere h2 { font-size: clamp(1.5rem, 3vw, 2rem); white-space: nowrap; }
   @media (max-width: 52rem) { .cover-grid, .elsewhere-grid { grid-template-columns: 1fr; align-items: start; } }
   @media (max-width: 30rem) { .issue span:last-child { display: none; } }

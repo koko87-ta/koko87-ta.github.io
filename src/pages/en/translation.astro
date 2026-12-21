@@ -1,0 +1,125 @@
+---
+// 無料の翻訳チェック：AIで日本語に訳した文を、自然な日本語に直す（英語ページのみ。日本語版はない）。
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AUTHOR_NAME, MEDIUM_URL, TRANSLATION_FORM_ID, TRANSLATION_OPEN, TRANSLATION_SLOTS } from '../../consts';
+
+const accepting = TRANSLATION_OPEN && TRANSLATION_FORM_ID;
+const goodFor = [
+  'Messages to a Japanese host, landlord, school, or friend',
+  'Self-introductions and short emails',
+  'Social media posts and profiles',
+  'Menus, signs, and short product or shop descriptions',
+];
+const notFor = [
+  'Documents you submit to a government office (visa, residence, and so on)',
+  'Certified translations, contracts, and legal or medical texts',
+];
+const steps = [
+  { title: 'Send your text', text: 'Paste your original English and the Japanese your AI tool gave you (ChatGPT, DeepL, Google Translate, anything). Tell me who will read it.' },
+  { title: 'I rewrite it', text: 'I fix anything that sounds unnatural, too stiff, or too casual, and make sure it says what you meant.' },
+  { title: 'Get it back by email', text: 'Within 3 days (Japan time) you get the natural Japanese, plus short notes in English on the main changes.' },
+  { title: 'Tell me how it went', text: 'If you’re happy with it, I’d love a short comment I can share here. It’s optional, and I’ll only use your first name and country.' },
+];
+const faqs = [
+  { q: 'Why is it free?', a: `I’m starting this service and want real feedback first. The free offer is limited to the first ${TRANSLATION_SLOTS} requests.` },
+  { q: 'Can you translate from scratch, without an AI draft?', a: 'For this free offer, please send an AI draft. It helps me see what you want to say and keeps things quick.' },
+  { q: 'What happens to my text?', a: 'I check and rewrite it myself. I never share or publish it, and I delete it after the request is done. Please don’t include passwords, card numbers, or ID numbers.' },
+  { q: 'Can you check Japanese into English?', a: 'Not in this free offer. It covers English to Japanese only.' },
+];
+---
+<BaseLayout title="Free: make your AI Japanese sound natural" description={`Translated something into Japanese with AI? I’ll rewrite it into natural Japanese for free, with notes in English. First ${TRANSLATION_SLOTS} requests only.`} altHref={null}>
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Free translation check</p>
+      <h1>Make your AI Japanese sound natural</h1>
+      <p class="lead">AI tools translate into Japanese quickly, but the result often sounds stiff, odd, or a little rude to a Japanese reader. Send me the AI version, and I’ll rewrite it the way a native speaker would actually write it.</p>
+      <div class="offer">
+        <p class="amount">Free<span> for the first {TRANSLATION_SLOTS} requests</span></p>
+        <p class="muted">English → Japanese · up to about 300 English words per request</p>
+        {accepting
+          ? <a class="btn" href="#request">Send your text</a>
+          : <p class="soon">{TRANSLATION_OPEN ? 'Requests open soon.' : 'The free offer is closed for now. Thank you!'}</p>}
+      </div>
+
+      <div class="fit">
+        <div><h2>Good for</h2><ul>{goodFor.map((g) => <li>{g}</li>)}</ul></div>
+        <div><h2>Not for</h2><ul>{notFor.map((g) => <li>{g}</li>)}</ul></div>
+      </div>
+
+      <h2>How it works</h2>
+      <ol class="steps">
+        {steps.map((s, i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+      </ol>
+
+      {accepting && (
+        <>
+          <h2 id="request">Send your text</h2>
+          <p class="muted">I’ll reply by email within 3 days (Japan time).</p>
+          <form class="request" action={`https://formspree.io/f/${TRANSLATION_FORM_ID}`} method="POST">
+            <input type="hidden" name="_subject" value="New free translation check request" />
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="row">
+              <label>Your name<input type="text" name="name" required autocomplete="name" /></label>
+              <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+            </div>
+            <label>Who will read it? <span class="opt">(for example: my Airbnb host, a school office, my followers)</span><input type="text" name="reader" required /></label>
+            <label>Tone
+              <select name="tone">
+                <option>Polite (default)</option>
+                <option>Casual and friendly</option>
+                <option>Formal / business</option>
+                <option>Not sure — you decide</option>
+              </select>
+            </label>
+            <label>Your original English<textarea name="original" rows="6" required></textarea></label>
+            <label>The Japanese your AI tool gave you<textarea name="ai_japanese" rows="6" required></textarea></label>
+            <label>Anything else? <span class="opt">(optional)</span><textarea name="notes" rows="2"></textarea></label>
+            <label class="check"><input type="checkbox" name="agree" value="yes" required /> This is not a document for a government office, a contract, or a legal or medical text.</label>
+            <button type="submit" class="btn">Send request</button>
+          </form>
+        </>
+      )}
+
+      <h2>Questions</h2>
+      <dl class="faq">
+        {faqs.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+      </dl>
+
+      <h2>Who I am</h2>
+      <p>I’m {AUTHOR_NAME}, a former teacher from Japan. I taught at Japanese public schools, a Japanese school in Southeast Asia, and an international school, so I’ve spent years moving between English and Japanese. I also write about traveling in Japan <a href={MEDIUM_URL} rel="noopener" target="_blank">on Medium</a>. <a href="/en/about/">More about me</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .narrow { max-width: 46rem; }
+  .offer { margin: 2.5rem 0 1rem; padding: 2rem; background: var(--green-deep); color: var(--on-dark); border-top: 3px solid var(--accent); display: grid; gap: 0.75rem; justify-items: start; }
+  .offer .muted { color: var(--on-dark); opacity: 0.75; margin: 0; }
+  .amount { font-family: var(--font-serif); font-size: clamp(2.5rem, 8vw, 3.5rem); line-height: 1; margin: 0; color: var(--accent); }
+  .amount span { font-size: 1rem; color: var(--on-dark); letter-spacing: 0.05em; }
+  .offer .btn { border-color: var(--accent); background: var(--accent); color: var(--green-deep); }
+  .offer .btn:hover { background: transparent; color: var(--accent); }
+  .soon { margin: 0; font-size: 0.9rem; letter-spacing: 0.05em; color: var(--accent); }
+  h2 { margin-top: 3.5rem; }
+  .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+  .fit ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+  .fit li + li { margin-top: 0.4rem; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+  .steps li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; }
+  .num { font-family: var(--font-serif); font-size: 1.6rem; color: var(--accent); line-height: 1.2; }
+  .steps h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .steps p { margin: 0; color: var(--muted); }
+  .faq { margin: 0; display: grid; gap: 1.25rem; }
+  .faq dt { font-weight: 600; }
+  .faq dd { margin: 0.25rem 0 0; color: var(--muted); }
+  .request { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+  .request label { display: grid; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; }
+  .request .opt { font-weight: 400; color: var(--muted); }
+  .request input:not([type="checkbox"]), .request textarea, .request select { font: inherit; font-weight: 400; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: inherit; width: 100%; box-sizing: border-box; }
+  .request input:focus, .request textarea:focus, .request select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .request .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .request .check { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; }
+  .request .check input { margin-top: 0.3rem; }
+  .request button { justify-self: start; cursor: pointer; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 36rem) { .request .row, .fit { grid-template-columns: 1fr; } }
+</style>

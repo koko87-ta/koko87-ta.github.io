@@ -35,12 +35,13 @@ export const categoryDescription = (slug: string, lang: Lang = 'ja') => {
   return c ? (lang === 'en' ? c.descriptionEn : c.description) : '';
 };
 
-// メニュー。href は日本語版のURL（英語版では自動で /en/ が付く）
-export const NAV = [
+// メニュー。href は日本語版のURL（英語版では自動で /en/ が付く）。only を付けるとその言語だけに出す
+export const NAV: { href: string; label: string; only?: 'ja' | 'en' }[] = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
   { href: '/blog/', label: 'Blog' },
   { href: '/works/', label: 'Works' },
+  { href: '/translation/', label: 'Translation', only: 'en' },
 ];
 
 // 外部サイト。note は「有料の授業セット・季節の持ち物記事・新しい読者の入口」、

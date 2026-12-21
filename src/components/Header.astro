@@ -17,7 +17,7 @@ const isActive = (href: string) => {
     <a href={withLang(lang, '/')} class="logo">{SITE_TITLE}</a>
     <nav aria-label={UI[lang].menu}>
       <ul>
-        {NAV.map((item) => (
+        {NAV.filter((item) => !item.only || item.only === lang).map((item) => (
           <li><a href={withLang(lang, item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
         <li class="lang">
@@ -41,5 +41,5 @@ const isActive = (href: string) => {
   .lang a:hover { border-color: var(--accent); }
   .lang .on { color: var(--accent); }
   .lang .sep { margin-inline: 0.3em; opacity: 0.5; }
-  @media (max-width: 30rem) { .bar { justify-content: center; padding-block: 0.6rem; gap: 0.25rem; } ul { gap: 0.9rem; } }
+  @media (max-width: 30rem) { .bar { justify-content: center; padding-block: 0.6rem; gap: 0.25rem; } ul { gap: 0.5rem 0.9rem; flex-wrap: wrap; justify-content: center; } nav a { letter-spacing: 0.08em; } }
 </style>

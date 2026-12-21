@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
-import { SITE_TITLE, CATEGORIES, NOTE_URL, NOTE_NAME, categoryLabel, categoryDescription } from '../../consts';
+import FeedList from '../FeedList.astro';
+import { SITE_TITLE, CATEGORIES, NOTE_URL, NOTE_NAME, MEDIUM_URL, categoryLabel, categoryDescription } from '../../consts';
 import { getPosts, getWorks } from '../../lib/posts';
 import { withLang, UI, type Lang } from '../../i18n';
 interface Props { lang: Lang }
@@ -58,7 +59,18 @@ const [first, ...rest] = SITE_TITLE.split(' ');
     </div>
   </section>
 
-  <!-- note への導線：有料の授業セットや季節の持ち物記事は note に置く -->
+  <!-- Medium の新着：英語版だけ。訪日旅行者向けの記事なので -->
+  {lang === 'en' && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head-row"><div><p class="eyebrow">On Medium</p><h2>{t.mediumHeading}</h2></div><a href={MEDIUM_URL} rel="noopener" target="_blank">{t.mediumButton}</a></div>
+        <p class="lead">{t.mediumLead}</p>
+        <FeedList source="medium" lang={lang} />
+      </div>
+    </section>
+  )}
+
+  <!-- note への導線：有料の授業セットや季節の持ち物記事は note に置く。日本語版は新着も出す -->
   <section class="section elsewhere">
     <div class="wrap elsewhere-grid">
       <div>
@@ -70,6 +82,7 @@ const [first, ...rest] = SITE_TITLE.split(' ');
         <p><a class="btn" href={NOTE_URL} rel="noopener" target="_blank">{t.noteButton}</a></p>
       </div>
     </div>
+    {lang === 'ja' && <div class="wrap"><h3 class="feed-title">noteの新着</h3><FeedList source="note" lang={lang} /></div>}
   </section>
 </BaseLayout>
 <style>
@@ -133,6 +146,8 @@ const [first, ...rest] = SITE_TITLE.split(' ');
 
   .elsewhere-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem 4rem; align-items: start; padding-top: 2rem; border-top: 2px solid var(--ink); }
   .elsewhere .lead { margin-top: 0; }
+  .feed-title { font-size: 1rem; letter-spacing: 0.1em; margin: 3rem 0 1.25rem; }
+  .section .lead { max-width: 40rem; }
   .section.elsewhere h2 { font-size: clamp(1.5rem, 3vw, 2rem); white-space: nowrap; }
   @media (max-width: 52rem) { .cover-grid, .elsewhere-grid { grid-template-columns: 1fr; align-items: start; } }
   @media (max-width: 30rem) { .issue span:last-child { display: none; } }

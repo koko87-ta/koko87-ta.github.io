@@ -1,0 +1,30 @@
+---
+// note / Medium の新着（src/data/feeds.json）をカードで並べる部品です。
+import feeds from '../data/feeds.json';
+import { UI, type Lang } from '../i18n';
+interface Props { source: 'note' | 'medium'; lang: Lang; limit?: number }
+const { source, lang, limit = 3 } = Astro.props;
+const items = (feeds[source] ?? []).slice(0, limit);
+const fmt = (d: string) => new Date(d).toLocaleDateString(UI[lang].dateLocale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Asia/Tokyo' });
+---
+{items.length > 0 && (
+  <ul class="feed">
+    {items.map((p) => (
+      <li>
+        <a href={p.link} rel="noopener" target="_blank">
+          {p.image && <img src={p.image} alt="" loading="lazy" decoding="async" />}
+          <span class="date"><time datetime={p.date}>{fmt(p.date)}</time></span>
+          <span class="t">{p.title}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+<style>
+  .feed { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 2rem 1.5rem; }
+  .feed a { display: grid; gap: 0.5rem; color: var(--ink); text-decoration: none; }
+  .feed img { width: 100%; aspect-ratio: 1.91 / 1; object-fit: cover; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .feed .date { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--muted); }
+  .feed .t { font-family: var(--font-serif); font-size: 1rem; line-height: 1.6; }
+  .feed a:hover .t { color: var(--green); text-decoration: underline; }
+</style>

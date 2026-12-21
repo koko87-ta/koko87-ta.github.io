@@ -36,6 +36,9 @@ export const UI = {
     noteLead: (name: string) =>
       `授業でそのまま使えるワークシート（有料）や、季節の旅の持ち物リストなど、気軽に読める記事は note「${name}」で公開しています。`,
     noteButton: 'noteを見る ↗',
+    mediumHeading: '',
+    mediumLead: '',
+    mediumButton: '',
     blogTitle: '記事一覧',
     blogDescription: '海外生活・教育・キャリア・AI/Webマーケティングについての記事一覧。',
     allCategories: 'すべて',
@@ -70,6 +73,9 @@ export const UI = {
     noteLead: (name: string) =>
       `Classroom worksheets and seasonal travel packing lists live on my Japanese blog on note, “${name}”.`,
     noteButton: 'Visit note ↗',
+    mediumHeading: 'Travel Japan, with a local',
+    mediumLead: 'My travel and culture stories for visitors to Japan, published on Medium as “Koko’s Japan”.',
+    mediumButton: 'Read on Medium ↗',
     blogTitle: 'Blog',
     blogDescription: 'Posts on life abroad, education, careers, and AI & web marketing.',
     allCategories: 'All',

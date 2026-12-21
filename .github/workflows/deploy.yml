@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch: # GitHub の画面から手動実行もできるようにする
+  schedule:
+    # 毎日18時（日本時間）＝ 9時（UTC）。note と Medium の新着を取り込んで公開し直す
+    - cron: '0 9 * * *'
 
 permissions:
   contents: read
@@ -20,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Fetch note and Medium feeds
+        run: node scripts/fetch-feeds.mjs
       - name: Build with Astro
         uses: withastro/action@v5
         env:

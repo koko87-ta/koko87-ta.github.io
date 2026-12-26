@@ -4,6 +4,9 @@ description: 'A month each in Thailand and Bali with a small suitcase and a back
 pubDate: 2026-12-07
 category: 'overseas-life'
 tags: ['Thailand', 'Bali', 'packing', 'minimalism']
+heroImage: '../../assets/blog/light-luggage-ai.jpg'
+heroAlt: 'A small suitcase and a backpack, with a laptop, sunscreen, and a swimsuit laid out in front'
+heroCaption: 'AI-generated image for illustration, not a photo of my actual luggage.'
 ---
 
 I spent a month each in Thailand and Bali. When people hear “a month,” they picture piles of luggage — but all I had was **a suitcase small enough to fit at my scooter’s feet, and a backpack**.

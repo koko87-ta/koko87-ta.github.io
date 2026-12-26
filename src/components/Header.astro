@@ -35,11 +35,23 @@ const isActive = (href: string) => {
   .logo { font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 0.12em; color: var(--on-dark); text-decoration: none; }
   .logo:hover { color: var(--accent); }
   ul { list-style: none; display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); margin: 0; padding: 0; }
-  nav a { color: color-mix(in srgb, var(--on-dark) 70%, transparent); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.15em; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
+  nav a { color: color-mix(in srgb, var(--on-dark) 85%, transparent); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.15em; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
   nav a:hover, nav a[aria-current='page'] { color: var(--on-dark); border-bottom-color: var(--accent); }
-  .lang a { font-size: 0.75rem; letter-spacing: 0.1em; padding: 0.3rem 0.6rem; border: 1px solid color-mix(in srgb, var(--on-dark) 30%, transparent); border-radius: 999px; }
+  .lang a { font-size: 0.85rem; letter-spacing: 0.1em; padding: 0.3rem 0.6rem; border: 1px solid color-mix(in srgb, var(--on-dark) 30%, transparent); border-radius: 999px; }
   .lang a:hover { border-color: var(--accent); }
   .lang .on { color: var(--accent); }
   .lang .sep { margin-inline: 0.3em; opacity: 0.5; }
-  @media (max-width: 30rem) { .bar { justify-content: center; padding-block: 0.6rem; gap: 0.25rem; } ul { gap: 0.5rem 0.9rem; flex-wrap: wrap; justify-content: center; } nav a { letter-spacing: 0.08em; } }
+  /* スマホ：サイト名の段（2.5rem）は上へ流れて隠れ、メニューの1段だけが残る */
+  @media (max-width: 40rem) {
+    .site-header { top: -2.5rem; }
+    .bar { display: block; min-height: 0; position: relative; }
+    .logo { display: flex; align-items: center; justify-content: center; width: fit-content; margin-inline: auto; height: 2.5rem; padding-top: 0.4rem; font-size: 1.05rem; letter-spacing: 0.08em; }
+    ul { height: 2.75rem; justify-content: center; gap: clamp(0.6rem, 4.5vw, 1.75rem); }
+    nav a { letter-spacing: 0.02em; }
+    /* 言語の切り替えはサイト名の段の右端に置く */
+    .lang { position: absolute; right: 0; top: 0.4rem; height: 2.1rem; display: flex; align-items: center; }
+    .lang a { padding: 0.1rem 0.5rem; letter-spacing: 0.02em; font-size: 0.8125rem; }
+  }
+  /* とても幅の狭いスマホ */
+  @media (max-width: 22rem) { .logo { margin-left: 0; } ul { gap: 0.5rem; } nav a { font-size: 0.8125rem; letter-spacing: 0; } }
 </style>

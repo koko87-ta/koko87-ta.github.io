@@ -4,6 +4,9 @@ description: 'タイとバリにそれぞれ1ヶ月滞在したときの荷物�
 pubDate: 2026-12-07
 category: 'overseas-life'
 tags: ['タイ', 'バリ島', '持ち物', 'ミニマリスト', '旅行準備']
+heroImage: '../../assets/blog/light-luggage-ai.jpg'
+heroAlt: '小さめのスーツケースとリュック。手前にパソコン、日焼け止め、水着が並んでいる'
+heroCaption: '画像はAIで作成したイメージです。実際の荷物の写真ではありません。'
 draft: false
 ---
 

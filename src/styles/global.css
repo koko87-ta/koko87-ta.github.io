@@ -5,12 +5,12 @@
   --kinari-deep: #ebe5d7; /* 少し濃い生成り：カードや帯 */
   --paper: #fbf9f4;       /* 明るい紙色 */
   --green: #2f4a3a;       /* 深緑：アクセント */
-  --green-soft: #5d7564;  /* 柔らかい緑 */
+  --green-soft: #4a6452;  /* 柔らかい緑 */
   --green-deep: #1c2f25;  /* さらに深い緑：ヘッダー・表紙・フッターの背景 */
   --accent: #c9a45c;      /* 黄土色：深緑の上だけで使う差し色 */
   --on-dark: #efe9dc;     /* 深緑の上の文字色 */
   --ink: #2b2b28;         /* 本文の文字色（真っ黒より目に優しい） */
-  --muted: #6f6b62;       /* 補足テキスト */
+  --muted: #5c5850;       /* 補足テキスト */
   --line: #d9d2c3;        /* 罫線 */
 
   --font-sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
@@ -47,7 +47,7 @@ h3 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
 .narrow { width: min(100% - 3rem, var(--measure)); margin-inline: auto; }
 .section { padding-block: var(--space); }
 .eyebrow {
-  font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+  font-size: 0.875rem; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--green-soft); margin: 0 0 0.75rem;
 }
 .lead { color: var(--muted); max-width: var(--measure); }
@@ -61,7 +61,7 @@ h3 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
 .btn:hover { background: var(--green); color: var(--kinari); }
 
 .tag {
-  display: inline-block; font-size: 0.75rem; padding: 0.15rem 0.7rem;
+  display: inline-block; font-size: 0.85rem; padding: 0.15rem 0.7rem;
   border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none;
 }
 a.tag:hover { border-color: var(--green); color: var(--green); }

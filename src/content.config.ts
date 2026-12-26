@@ -19,6 +19,7 @@ const blog = defineCollection({
       tags: z.array(z.string()).default([]),
       heroImage: image().optional(),
       heroAlt: z.string().optional(),
+      heroCaption: z.string().optional(), // 写真の下に小さく出す一言（AI画像のときは必ず書く）
       draft: z.boolean().default(false), // true の記事は本番に出ません
     }),
 });

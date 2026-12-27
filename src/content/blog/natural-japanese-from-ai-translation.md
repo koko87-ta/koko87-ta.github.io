@@ -4,6 +4,9 @@ description: 'AIで英語を日本語に訳すと、意味は合っているの�
 pubDate: 2026-12-27
 category: 'ai-marketing'
 tags: ['AI翻訳', '翻訳', '文章構成', 'ライティング']
+heroImage: '../../assets/blog/ai-translation-edit-ai.jpg'
+heroAlt: '窓辺の机にノートパソコンと、緑の鉛筆で直しを入れた紙が置かれている'
+heroCaption: '画像はAIで作成したイメージです。'
 draft: false
 ---
 

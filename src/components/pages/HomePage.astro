@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
 import FeedList from '../FeedList.astro';
+import PhotoStrip from '../PhotoStrip.astro';
 import { SITE_TITLE, CATEGORIES, SERVICES, MEDIUM_URL, categoryLabel, categoryDescription } from '../../consts';
 import { getPosts, getWorks } from '../../lib/posts';
 import { person, website, toJsonLd } from '../../lib/seo';
@@ -44,7 +45,10 @@ const [first, ...rest] = SITE_TITLE.split(' ');
     </nav>
   </section>
 
-  <section class="section">
+  <!-- 旅先の写真が横に流れる帯 -->
+  <PhotoStrip lang={lang} />
+
+  <section class="section latest">
     <div class="wrap">
       <div class="head-row"><div><p class="eyebrow">Latest</p><h2>{t.latest}</h2></div><a href={withLang(lang, "/blog/")}>{t.seeAll}</a></div>
       {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="empty">{t.noPosts}</p>}
@@ -147,6 +151,7 @@ const [first, ...rest] = SITE_TITLE.split(' ');
   .works a:hover .t { color: var(--accent); }
   .works .d { font-size: 0.9rem; color: color-mix(in srgb, var(--on-dark) 78%, transparent); }
 
+  .latest { padding-top: clamp(2.5rem, 5vw, 4rem); }
   .section .lead { max-width: 40rem; }
   .promo { margin: 0; font-family: var(--font-serif); font-size: 1.05rem; }
   @media (max-width: 64rem) { .services ul { grid-template-columns: 1fr 1fr; } }
@@ -158,7 +163,6 @@ const [first, ...rest] = SITE_TITLE.split(' ');
     .title { margin-bottom: 1.75rem; font-size: clamp(3rem, 17vw, 7rem); }
     .actions { margin-top: 1.25rem; gap: 0.6rem; }
     .actions .btn { padding: 0.6rem 1rem; letter-spacing: 0.04em; }
-    .cover + .section { padding-top: 2.75rem; }
     .contents { margin-top: 2.25rem; }
     .contents ul { grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
     .contents a { padding: 0.7rem 0; }

@@ -41,6 +41,7 @@ export const NAV: { href: string; label: string; only?: 'ja' | 'en' }[] = [
   { href: '/about/', label: 'About' },
   { href: '/blog/', label: 'Blog' },
   { href: '/works/', label: 'Works' },
+  { href: '/services/', label: 'Services', only: 'ja' },
   { href: '/translation/', label: 'Translation', only: 'en' },
 ];
 
@@ -51,6 +52,13 @@ export const NOTE_NAME = '教室の外の授業ノート';
 // Medium は英語で、海外から日本を旅する人向けの記事。
 export const MEDIUM_URL = 'https://medium.com/@koko87-ta';
 export const MEDIUM_NAME = 'Koko’s Japan';
+
+// お仕事紹介（日本語のみ）。トップの3つの箱と /services/ の両方で使う
+export const SERVICES = [
+  { id: 'translation', title: '日本語への翻訳', text: '英語の文章やAIの訳を、読む人に合った自然な日本語にします。' },
+  { id: 'structure', title: '文章の構成・書き直し', text: '伝えたいことを整理して、読みやすい順番と言葉に組み立てます。' },
+  { id: 'seo', title: 'SEOを意識した記事づくり', text: '検索する人の「知りたい」から考えて、見つけてもらいやすい記事にします。' },
+] as const;
 
 // 無料の翻訳チェック（英語→日本語、AI訳を自然な日本語に）。/en/translation/
 // TRANSLATION_FORM_ID は Formspree のフォームID（https://formspree.io/f/xxxx の xxxx）。

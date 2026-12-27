@@ -1,0 +1,88 @@
+---
+// お仕事紹介：翻訳・文章構成・SEO記事（日本語ページのみ。英語の人には /en/translation/ がある）。
+// ⚠ 経歴や実績は、本人に確認できたことだけを書く。料金と依頼の受付はまだ載せない。
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR_NAME, SERVICES } from '../consts';
+
+const details = [
+  {
+    points: ['直訳っぽい言い回しを、ふだん使う日本語にする', '読む相手に合わせて、敬語ややわらかさをそろえる', '意味が変わっていないか、元の英語と見比べる'],
+    beforeLabel: '直訳', before: 'あなたのリクエストを処理している間、お待ちいただきありがとうございます。',
+    afterLabel: '整えたあと', after: 'ただいま確認しております。もう少々お待ちください。',
+  },
+  {
+    points: ['「誰に、何を伝える文章か」を先に決める', '話の順番を入れ替えて、見出しをつける', '長い文を分けて、くり返しを減らす'],
+    beforeLabel: '整える前', before: '持ち物についてですが、現地でも買えるものが多いので、全部持っていく必要はなく、薬は持っていったほうがいいです。',
+    afterLabel: '整えたあと', after: '日本から持っていきたいのは、薬です。ほかの物は、現地で買えることが多いです。',
+  },
+  {
+    points: ['検索する人が何を知りたいのかを考える', '答えが早く見つかるように、見出しを組み立てる', 'タイトルと説明文を、中身に合わせて書く'],
+    beforeLabel: 'タイトル例・前', before: '旅行の準備について',
+    afterLabel: 'タイトル例・後', after: '東南アジア旅行の持ち物｜日本から持っていく物、現地で買える物',
+  },
+];
+const cares = [
+  { title: '読む人から考える', text: '小学校で教えていたころから、「どう言えば伝わるか」を考えてきました。文章でも、まず読む人を思い浮かべます。' },
+  { title: 'AIにまかせきりにしない', text: 'AIは下書きや見直しに使います。最後は自分の目で読んで、言葉を選びます。' },
+  { title: '分からないことは書かない', text: '事実かどうか確かめられないことは、想像でうめません。書いた人に聞くか、書かずにおきます。' },
+];
+---
+<BaseLayout title="翻訳・文章構成のしごと" description="英語から日本語への翻訳、文章の構成と書き直し、検索で見つけてもらうための記事づくり。元・小学校の先生が、伝わる日本語に整える考え方を、例文つきで紹介します。" altHref={null}>
+  <section class="section">
+    <div class="wrap page">
+      <p class="eyebrow">Services</p>
+      <h1><span class="nb">伝わる日本語に、</span><span class="nb">整える。</span></h1>
+      <p class="lead">英語を自然な日本語にすること。書きたいことを、読みやすい順番に並べること。{AUTHOR_NAME}ができる「ことばの仕事」を紹介します。</p>
+
+      {SERVICES.map((s, i) => (
+        <section class="service" id={s.id}>
+          <div>
+            <p class="no">{String(i + 1).padStart(2, '0')}</p>
+            <h2>{s.title}</h2>
+            <p class="text">{s.text}</p>
+            <ul>{details[i].points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <dl class="sample">
+            <dt>{details[i].beforeLabel}</dt><dd class="before">{details[i].before}</dd>
+            <dt>{details[i].afterLabel}</dt><dd class="after">{details[i].after}</dd>
+          </dl>
+        </section>
+      ))}
+      <p class="note">例文は、説明のために作ったものです。実際の依頼の文章ではありません。</p>
+
+      <h2>大切にしていること</h2>
+      <ul class="cares">{cares.map((c) => <li><h3>{c.title}</h3><p>{c.text}</p></li>)}</ul>
+
+      <div class="who">
+        <h2>書いている人</h2>
+        <p>{AUTHOR_NAME}。元・小学校の先生です。国内の公立小学校、東南アジアの日本人学校、インターナショナルスクールで教えました。東南アジアでの暮らしは計4年です。</p>
+        <p class="actions"><a class="btn on-dark" href="/about/">プロフィールを見る</a> <a class="btn on-dark ghost" href="/blog/">書いた記事を読む</a></p>
+        <p class="status">いまは紹介のみで、依頼の受付はまだ始めていません。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .page { max-width: 60rem; }
+  .nb { display: inline-block; }
+  .service { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.25rem, 5vw, 3.5rem); border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+  .lead + .service { margin-top: 3rem; }
+  .no { font-family: 'Didot', 'Bodoni 72', var(--font-serif); font-style: italic; font-size: 1.8rem; line-height: 1; color: var(--green-soft); margin: 0 0 0.5rem; }
+  .service h2 { margin: 0 0 0.75rem; }
+  .text { margin: 0 0 1rem; }
+  .service ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.95rem; }
+  .sample { margin: 0; padding: clamp(1.25rem, 3vw, 1.75rem); background: var(--paper); border-left: 3px solid var(--green); }
+  .sample dt { font-size: 0.85rem; letter-spacing: 0.08em; color: var(--green-soft); }
+  .sample dd { margin: 0.25rem 0 0; line-height: 1.8; }
+  .sample .before { color: var(--muted); padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .sample .after { font-family: var(--font-serif); font-size: 1.15rem; }
+  .note { font-size: 0.875rem; color: var(--muted); margin: 0; }
+  .cares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; }
+  .cares h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+  .cares p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .who { margin-top: 3.5rem; padding: clamp(1.75rem, 5vw, 3rem); background: var(--green-deep); color: var(--on-dark); }
+  .who h2 { margin-top: 0; }
+  .who .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 1rem; }
+  .status { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+  @media (max-width: 48rem) { .service, .cares { grid-template-columns: 1fr; } }
+</style>

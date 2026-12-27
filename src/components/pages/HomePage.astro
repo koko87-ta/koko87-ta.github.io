@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
 import FeedList from '../FeedList.astro';
-import { SITE_TITLE, CATEGORIES, MEDIUM_URL, categoryLabel, categoryDescription } from '../../consts';
+import { SITE_TITLE, CATEGORIES, SERVICES, MEDIUM_URL, categoryLabel, categoryDescription } from '../../consts';
 import { getPosts, getWorks } from '../../lib/posts';
 import { withLang, UI, type Lang } from '../../i18n';
 interface Props { lang: Lang }
@@ -48,6 +48,16 @@ const [first, ...rest] = SITE_TITLE.split(' ');
       {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="empty">{t.noPosts}</p>}
     </div>
   </section>
+
+  <!-- お仕事紹介：日本語版だけ。くわしくは /services/ -->
+  {lang === 'ja' && (
+    <section class="section services">
+      <div class="wrap">
+        <div class="head-row"><div><p class="eyebrow">Services</p><h2>ことばの仕事</h2></div><a href="/services/">くわしく見る →</a></div>
+        <ul>{SERVICES.map((s) => <li><a href={`/services/#${s.id}`}><span class="t">{s.title}</span><span class="d">{s.text}</span></a></li>)}</ul>
+      </div>
+    </section>
+  )}
 
   <!-- 実績：公開できるものが1件でもあれば自動で表示される -->
   {works.length > 0 && (
@@ -115,6 +125,13 @@ const [first, ...rest] = SITE_TITLE.split(' ');
   .head-row > a { font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem 2rem; }
   .empty { font-family: var(--font-serif); color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+  .services { background: var(--kinari-deep); }
+  .services ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
+  .services li a { display: grid; gap: 0.5rem; align-content: start; height: 100%; padding: 1.75rem 1.5rem; background: var(--paper); border-top: 3px solid var(--green); color: var(--ink); text-decoration: none; }
+  .services .t { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.5; }
+  .services a:hover .t { color: var(--green); text-decoration: underline; text-underline-offset: 0.25em; }
+  .services .d { font-size: 0.95rem; color: var(--muted); }
 
   .dark { background: var(--green-deep); color: var(--on-dark); }
   .dark h2 { color: var(--on-dark); }

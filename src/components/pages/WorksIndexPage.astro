@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const works = await getWorks();
 ---
-<BaseLayout title="Works" description={t.worksDescription}>
+<BaseLayout title={t.worksTitle} description={t.worksDescription} noindex={works.length === 0}>
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Works</p>

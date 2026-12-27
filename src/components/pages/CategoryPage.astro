@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
 import CategoryNav from '../CategoryNav.astro';
-import { categoryLabel, categoryDescription } from '../../consts';
+import { CATEGORIES, categoryLabel, categoryDescription } from '../../consts';
 import { getPosts } from '../../lib/posts';
 import { UI, type Lang } from '../../i18n';
 interface Props { lang: Lang; slug: string }
@@ -10,9 +10,11 @@ const { lang, slug } = Astro.props;
 const t = UI[lang];
 const label = categoryLabel(slug, lang);
 const desc = categoryDescription(slug, lang);
+const cat = CATEGORIES.find((c) => c.slug === slug);
+const seo = lang === 'ja' && cat && 'seo' in cat ? cat.seo : t.categoryDescription(label, desc);
 const posts = (await getPosts(lang)).filter((p) => p.data.category === slug);
 ---
-<BaseLayout title={label} description={t.categoryDescription(label, desc)}>
+<BaseLayout title={t.categoryTitle(label)} description={seo} noindex={posts.length === 0}>
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Category</p>

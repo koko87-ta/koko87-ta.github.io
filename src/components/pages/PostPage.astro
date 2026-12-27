@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FormattedDate from '../FormattedDate.astro';
-import { SITE_TITLE, AUTHOR_NAME, categoryLabel } from '../../consts';
+import { categoryLabel } from '../../consts';
 import { withLang, UI, type Lang } from '../../i18n';
+import { person, breadcrumb, toJsonLd, shareImage } from '../../lib/seo';
 interface Props {
   lang: Lang;
   post: CollectionEntry<'blog'> | CollectionEntry<'blogEn'>;
@@ -16,28 +17,36 @@ const { Content } = await render(post);
 const { title, description, pubDate, updatedDate, category, tags, heroImage, heroAlt, heroCaption } = post.data;
 
 // 構造化データ（検索エンジンに「これはブログ記事です」と正確に伝える）
-const jsonLd = {
-  '@context': 'https://schema.org',
+const ogImage = await shareImage(heroImage);
+// 画面の幅に合う大きさの写真を選んでもらう（スマホに大きすぎる写真を送らない）
+const heroWidth = Math.min(1200, heroImage?.width ?? 1200);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const article = {
   '@type': 'BlogPosting',
   headline: title,
   description,
   inLanguage: t.htmlLang,
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
-  author: { '@type': 'Person', name: AUTHOR_NAME },
-  publisher: { '@type': 'Organization', name: SITE_TITLE },
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  author: person,
+  publisher: person,
+  mainEntityOfPage: url,
+  image: new URL(ogImage ?? '/og-default.png', Astro.site).href,
 };
+const crumbs = breadcrumb(lang, [
+  { name: categoryLabel(category, lang), path: withLang(lang, `/blog/category/${category}/`) },
+  { name: title, path: Astro.url.pathname },
+]);
 ---
-<BaseLayout title={title} description={description} type="article" publishedTime={pubDate} image={heroImage?.src} altHref={altHref}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<BaseLayout title={title} description={description} type="article" publishedTime={pubDate} image={ogImage} altHref={altHref}>
+  <script slot="head" type="application/ld+json" set:html={toJsonLd(article, crumbs)} />
   <article class="section">
     <header class="narrow head">
       <p class="eyebrow"><a href={withLang(lang, `/blog/category/${category}/`)}>{categoryLabel(category, lang)}</a></p>
       <h1>{title}</h1>
       <p class="muted date"><FormattedDate date={pubDate} />{updatedDate && <> （{t.updated} <FormattedDate date={updatedDate} />）</>}</p>
     </header>
-    {heroImage && <div class="wrap hero"><Image src={heroImage} alt={heroAlt ?? ''} width={1200} />{heroCaption && <p class="hero-caption">{heroCaption}</p>}</div>}
+    {heroImage && <div class="wrap hero"><Image src={heroImage} alt={heroAlt ?? ''} width={heroWidth} widths={[480, 800, heroWidth].filter((w) => w <= heroWidth)} sizes={`(max-width: ${heroWidth}px) 100vw, ${heroWidth}px`} loading="eager" fetchpriority="high" />{heroCaption && <p class="hero-caption">{heroCaption}</p>}</div>}
     <div class="narrow prose"><Content /></div>
     {tags.length > 0 && <div class="narrow tags">{tags.map((tag) => <span class="tag">#{tag}</span>)}</div>}
     <div class="narrow back"><a href={withLang(lang, '/blog/')}>{t.backToBlog}</a></div>

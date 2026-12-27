@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { shareImage } from '../../lib/seo';
 import { getWorks } from '../../lib/posts';
 export async function getStaticPaths() {
   const works = await getWorks();
@@ -11,7 +12,7 @@ const { work } = Astro.props;
 const { Content } = await render(work);
 const { title, description, role, tools, url, cover, coverAlt } = work.data;
 ---
-<BaseLayout title={title} description={description} image={cover?.src} altHref={null}>
+<BaseLayout title={title} description={description} image={await shareImage(cover)} altHref={null}>
   <article class="section">
     <header class="narrow">
       <p class="eyebrow">Works</p>

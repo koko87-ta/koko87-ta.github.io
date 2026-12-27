@@ -6,6 +6,7 @@ import { getLang, UI } from '../i18n';
 
 interface Props {
   title?: string;
+  fullTitle?: string; // サイト名を付け足さず、このまま使うタイトル（トップページ用）
   description?: string;
   image?: string; // OGP画像のパス（未指定なら共通画像）
   type?: 'website' | 'article';
@@ -14,11 +15,11 @@ interface Props {
   altHref?: string | null; // もう一方の言語の同じページ（BaseLayout が渡す）
 }
 const lang = getLang(Astro.url.pathname);
-const { title, description = UI[lang].description, image = '/og-default.png', type = 'website', publishedTime, noindex = false, altHref } = Astro.props;
+const { title, fullTitle: customTitle, description = UI[lang].description, image = '/og-default.png', type = 'website', publishedTime, noindex = false, altHref } = Astro.props;
 const jaHref = lang === 'ja' ? Astro.url.pathname : altHref;
 const enHref = lang === 'en' ? Astro.url.pathname : altHref;
 
-const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+const fullTitle = customTitle ?? (title ? `${title} | ${SITE_TITLE}` : SITE_TITLE);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // GA4 は本番ビルドかつIDが設定されているときだけ読み込む（ローカル確認でデータを汚さない）

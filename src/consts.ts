@@ -16,8 +16,10 @@ export const GSC_VERIFICATION = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
 // ブログカテゴリー。slug は URL（/blog/category/<slug>/）に使われます。
 export const CATEGORIES = [
   { slug: 'overseas-life', label: '海外生活・旅行', description: '海外での暮らしや旅の記録。',
+    seo: '東南アジアで4年暮らした元・小学校の先生が、旅の持ち物や1ヶ月滞在の荷物、バリのヨガスタジオなどを実体験で紹介する記事の一覧です。',
     labelEn: 'Life Abroad & Travel', descriptionEn: 'Living and traveling overseas.' },
   { slug: 'learning', label: '教育・学び', description: '教育や学び続けることについて。',
+    seo: '元・小学校の先生が、旅先で見つけた算数の授業ネタなど、教育と学びについて書いた記事の一覧です。',
     labelEn: 'Education & Learning', descriptionEn: 'Teaching, and learning for life.' },
   { slug: 'career', label: 'キャリア・働き方', description: '転職・業務委託・これからの働き方。',
     labelEn: 'Career & Work', descriptionEn: 'Career changes, freelancing, and new ways of working.' },

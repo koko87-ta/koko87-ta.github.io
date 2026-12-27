@@ -6,7 +6,7 @@ import { SITE_TITLE, AUTHOR_NAME, NOTE_URL, NOTE_NAME } from '../../consts';
 import type { Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const UPDATED = { ja: '2026年12月21日', en: 'December 21, 2026' };
+const UPDATED = { ja: '2026年12月27日', en: 'December 27, 2026' };
 type Sec = { h: string; p: string[] };
 const C: Record<Lang, { title: string; description: string; intro: string; sections: Sec[]; updatedLabel: string }> = {
   ja: {
@@ -25,7 +25,7 @@ const C: Record<Lang, { title: string; description: string; intro: string; secti
         '受け取った情報は、ご依頼への対応と返信のためだけに使い、ご本人の同意なく第三者に渡したり公開したりしません（法令にもとづく場合を除きます）。翻訳の文章は、対応が終わったら削除します。感想をこのサイトに載せるときは、事前に許可をいただき、ファーストネームと国名だけを表示します。',
       ] },
       { h: '外部サービスの画像やリンク', p: [
-        'トップページでは、note と Medium の新着記事を、それぞれのサービスの画像とあわせて表示しています。画像は note・Medium のサーバーから読み込まれるため、その際にお使いの端末の情報（IPアドレスなど）がそれぞれのサービスに送られることがあります。',
+        '英語版のトップページでは、Medium の新着記事を画像とあわせて表示しています。画像は Medium のサーバーから読み込まれるため、その際にお使いの端末の情報（IPアドレスなど）が Medium に送られることがあります。',
         'このサイトから外部のサイトへ移動した先での情報の扱いは、それぞれのサイトの方針にしたがいます。',
       ] },
       { h: '免責事項', p: [
@@ -56,7 +56,7 @@ const C: Record<Lang, { title: string; description: string; intro: string; secti
         'I use this information only to handle and reply to your request. I don’t share or publish it without your consent, unless the law requires me to. I delete your text once the request is done. If I share your comment on this site, I ask first and show only your first name and country.',
       ] },
       { h: 'Images and links from other services', p: [
-        'The home pages show recent posts from note and Medium with images loaded from their servers. When those images load, your device information (such as your IP address) may be sent to those services.',
+        'The English home page shows recent posts from Medium with images loaded from Medium’s servers. When those images load, your device information (such as your IP address) may be sent to Medium.',
         'When you follow a link to another site, that site’s own policy applies.',
       ] },
       { h: 'Disclaimer', p: [

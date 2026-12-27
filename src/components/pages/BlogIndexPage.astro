@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const posts = await getPosts(lang);
 ---
-<BaseLayout title="Blog" description={t.blogDescription}>
+<BaseLayout title={t.blogSeoTitle} description={t.blogDescription}>
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Blog</p>

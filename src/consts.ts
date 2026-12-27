@@ -55,11 +55,12 @@ export const NOTE_NAME = '教室の外の授業ノート';
 export const MEDIUM_URL = 'https://medium.com/@koko87-ta';
 export const MEDIUM_NAME = 'Koko’s Japan';
 
-// お仕事紹介（日本語のみ）。トップの3つの箱と /services/ の両方で使う
+// お仕事紹介（日本語のみ）。トップの箱と /services/ の両方で使う
 export const SERVICES = [
   { id: 'translation', title: '日本語への翻訳', text: '英語の文章やAIの訳を、読む人に合った自然な日本語にします。' },
   { id: 'structure', title: '文章の構成・書き直し', text: '伝えたいことを整理して、読みやすい順番と言葉に組み立てます。' },
   { id: 'seo', title: 'SEOを意識した記事づくり', text: '検索する人の「知りたい」から考えて、見つけてもらいやすい記事にします。' },
+  { id: 'teaching', title: '子どもに教える・教材づくり', text: '学校の外で、日本語や国語のオンラインレッスンと、授業で使える教材づくりをします。' },
 ] as const;
 
 // 無料の翻訳チェック（英語→日本語、AI訳を自然な日本語に）。/en/translation/

@@ -1,5 +1,5 @@
 ---
-// お仕事紹介：翻訳・文章構成・SEO記事（日本語ページのみ。英語の人には /en/translation/ がある）。
+// お仕事紹介：翻訳・文章構成・SEO記事・子どもに教える仕事（日本語ページのみ。英語の人には /en/translation/ がある）。
 // ⚠ 経歴や実績は、本人に確認できたことだけを書く。料金と依頼の受付はまだ載せない。
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AUTHOR_NAME, SERVICES } from '../consts';
@@ -20,6 +20,12 @@ const details = [
     beforeLabel: 'タイトル例・前', before: '旅行の準備について',
     afterLabel: 'タイトル例・後', after: '東南アジア旅行の持ち物｜日本から持っていく物、現地で買える物',
   },
+  {
+    points: ['海外で育つ子の、日本語と国語', '日本語を学びはじめた子の、オンラインレッスン', '授業で使えるプリントや教材づくり'],
+    beforeLabel: '旅先で見つけたもの', before: '0がたくさん並ぶ、ベトナムのお札。市場の値切り交渉。',
+    afterLabel: '授業にすると', after: '「大きな数・概数」と「何％引き？」の算数の授業に。',
+    link: { href: '/blog/vietnam-market-math/', text: 'この授業ネタの記事を読む →' },
+  },
 ];
 const cares = [
   { title: '読む人から考える', text: '小学校で教えていたころから、「どう言えば伝わるか」を考えてきました。文章でも、まず読む人を思い浮かべます。' },
@@ -27,12 +33,12 @@ const cares = [
   { title: '分からないことは書かない', text: '事実かどうか確かめられないことは、想像でうめません。書いた人に聞くか、書かずにおきます。' },
 ];
 ---
-<BaseLayout title="翻訳・文章構成のしごと" description="英語から日本語への翻訳、文章の構成と書き直し、検索で見つけてもらうための記事づくり。元・小学校の先生が、伝わる日本語に整える考え方を、例文つきで紹介します。" altHref={null}>
+<BaseLayout title="翻訳・文章構成・子どもの日本語レッスン" description="日本語への翻訳、文章の構成と書き直し、SEOを意識した記事づくり、子ども向けの日本語・国語レッスンと教材づくり。元・小学校の先生kokoができる仕事を、例つきで紹介します。" altHref={null}>
   <section class="section">
     <div class="wrap page">
       <p class="eyebrow">Services</p>
-      <h1><span class="nb">伝わる日本語に、</span><span class="nb">整える。</span></h1>
-      <p class="lead">英語を自然な日本語にすること。書きたいことを、読みやすい順番に並べること。{AUTHOR_NAME}ができる「ことばの仕事」を紹介します。</p>
+      <h1><span class="nb">伝わる日本語に、</span><span class="nb">整える。</span><br /><span class="nb">学びを、手わたす。</span></h1>
+      <p class="lead">英語を自然な日本語にすること。書きたいことを、読みやすい順番に並べること。そして、子どもに教えること。{AUTHOR_NAME}ができる仕事を紹介します。</p>
 
       {SERVICES.map((s, i) => (
         <section class="service" id={s.id}>
@@ -45,10 +51,11 @@ const cares = [
           <dl class="sample">
             <dt>{details[i].beforeLabel}</dt><dd class="before">{details[i].before}</dd>
             <dt>{details[i].afterLabel}</dt><dd class="after">{details[i].after}</dd>
+            {details[i].link && <dd class="more"><a href={details[i].link.href}>{details[i].link.text}</a></dd>}
           </dl>
         </section>
       ))}
-      <p class="note">例文は、説明のために作ったものです。実際の依頼の文章ではありません。</p>
+      <p class="note">01〜03の例文は、説明のために作ったものです。実際の依頼の文章ではありません。</p>
 
       <h2>大切にしていること</h2>
       <ul class="cares">{cares.map((c) => <li><h3>{c.title}</h3><p>{c.text}</p></li>)}</ul>
@@ -76,6 +83,7 @@ const cares = [
   .sample dd { margin: 0.25rem 0 0; line-height: 1.8; }
   .sample .before { color: var(--muted); padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
   .sample .after { font-family: var(--font-serif); font-size: 1.15rem; }
+  .sample .more { margin-top: 0.75rem; font-size: 0.95rem; }
   .note { font-size: 0.875rem; color: var(--muted); margin: 0; }
   .cares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; }
   .cares h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }

@@ -21,10 +21,9 @@ const details = [
     afterLabel: 'タイトル例・後', after: '東南アジア旅行の持ち物｜日本から持っていく物、現地で買える物',
   },
   {
-    points: ['海外で育つ子の、日本語と国語', '日本語を学びはじめた子の、オンラインレッスン', '授業で使えるプリントや教材づくり'],
-    beforeLabel: '旅先で見つけたもの', before: '0がたくさん並ぶ、ベトナムのお札。市場の値切り交渉。',
-    afterLabel: '授業にすると', after: '「大きな数・概数」と「何％引き？」の算数の授業に。',
-    link: { href: '/blog/vietnam-market-math/', text: 'この授業ネタの記事を読む →' },
+    points: ['海外で育つ子の、読む・書く・話す', '日本語を学びはじめた子の、最初の一歩', 'まちがいを直すだけでなく、理由が分かるように教える'],
+    beforeLabel: '子どもの文', before: 'きのう、こうえんに あそんだ。',
+    afterLabel: '伝え方の例', after: '「こうえんに行く」は「に」。「こうえんであそぶ」は「で」。何かをする場所には「で」を使うよ。',
   },
 ];
 const cares = [
@@ -33,7 +32,7 @@ const cares = [
   { title: '分からないことは書かない', text: '事実かどうか確かめられないことは、想像でうめません。書いた人に聞くか、書かずにおきます。' },
 ];
 ---
-<BaseLayout title="翻訳・文章構成・子どもの日本語レッスン" description="日本語への翻訳、文章の構成と書き直し、SEOを意識した記事づくり、子ども向けの日本語・国語レッスンと教材づくり。元・小学校の先生kokoができる仕事を、例つきで紹介します。" altHref={null}>
+<BaseLayout title="翻訳・文章構成・子どもの日本語レッスン" description="日本語への翻訳、文章の構成と書き直し、SEOを意識した記事づくり、海外で育つ子や学びはじめた子への日本語・国語レッスン。元・小学校の先生kokoができる仕事を、例つきで紹介します。" altHref={null}>
   <section class="section">
     <div class="wrap page">
       <p class="eyebrow">Services</p>
@@ -51,11 +50,10 @@ const cares = [
           <dl class="sample">
             <dt>{details[i].beforeLabel}</dt><dd class="before">{details[i].before}</dd>
             <dt>{details[i].afterLabel}</dt><dd class="after">{details[i].after}</dd>
-            {details[i].link && <dd class="more"><a href={details[i].link.href}>{details[i].link.text}</a></dd>}
           </dl>
         </section>
       ))}
-      <p class="note">01〜03の例文は、説明のために作ったものです。実際の依頼の文章ではありません。</p>
+      <p class="note">例文は、説明のために作ったものです。実際の依頼や、子どもが書いた文章ではありません。</p>
 
       <h2>大切にしていること</h2>
       <ul class="cares">{cares.map((c) => <li><h3>{c.title}</h3><p>{c.text}</p></li>)}</ul>
@@ -83,7 +81,6 @@ const cares = [
   .sample dd { margin: 0.25rem 0 0; line-height: 1.8; }
   .sample .before { color: var(--muted); padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
   .sample .after { font-family: var(--font-serif); font-size: 1.15rem; }
-  .sample .more { margin-top: 0.75rem; font-size: 0.95rem; }
   .note { font-size: 0.875rem; color: var(--muted); margin: 0; }
   .cares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; }
   .cares h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }

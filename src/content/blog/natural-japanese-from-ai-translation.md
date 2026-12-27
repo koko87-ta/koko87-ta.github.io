@@ -4,7 +4,7 @@ description: 'AIで英語を日本語に訳すと、意味は合っているの�
 pubDate: 2026-12-27
 category: 'ai-marketing'
 tags: ['AI翻訳', '翻訳', '文章構成', 'ライティング']
-draft: true
+draft: false
 ---
 
 AIに英語を日本語に訳してもらうと、意味は合っているのに、なんだか読みにくい。そんなことはありませんか。

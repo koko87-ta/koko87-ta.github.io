@@ -1,7 +1,7 @@
 ---
 // 旅先の写真が横にゆっくり流れる帯。
 // 写真を足すとき：src/assets/strip/ に入れて、下の PHOTOS に1行足す。
-// （位置情報を消し、知らない人の顔が分からないように切り抜いてから入れること）
+// （位置情報を消し、知らない人の顔や車のナンバーをぼかしてから入れること）
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
@@ -12,9 +12,9 @@ const PHOTOS = [
   ['marble-mountains', '青空の下、町の中にそびえる岩山', 'Rocky hills rising above a town under a blue sky'],
   ['santa-village', '雪のサンタクロース村と、明かりのついた三角屋根', 'Santa Claus Village in the snow, its pointed roof lit up'],
   ['clear-sea', '底まで透ける青緑の海と入道雲', 'Clear blue-green sea with towering clouds'],
-  ['street-coffee', '路地にあるコーヒー店の看板', 'Signs of a coffee shop on a back street'],
+  ['street-coffee', '路地にあるコーヒー店と、外の席でくつろぐ人たち', 'A back-street coffee shop with people sitting outside'],
   ['snow-mountain-road', '雪山のあいだを抜ける道路', 'A road running between snowy mountains'],
-  ['red-lanterns', '通りの上に連なる赤い提灯', 'Red lanterns strung above a street'],
+  ['red-lanterns', '赤い提灯が連なる、にぎやかな屋台の通り', 'A busy street of food stalls under red lanterns'],
   ['winter-street', '電球の飾りがともる冬の石畳の通り', 'A cobbled winter street with strings of lights'],
   ['white-beach', '白い砂浜と遠浅の海', 'White sand and a shallow sea'],
   ['flower-arcade', 'ブーゲンビリアの咲く軒下の通路を歩く後ろ姿', 'Walking along a covered path with bougainvillea'],

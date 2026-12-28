@@ -20,11 +20,27 @@ const details = [
     beforeLabel: 'タイトル例・前', before: '旅行の準備について',
     afterLabel: 'タイトル例・後', after: '東南アジア旅行の持ち物｜日本から持っていく物、現地で買える物',
   },
-  {
-    points: ['海外で育つ子の、読む・書く・話す', '日本語を学びはじめた子の、最初の一歩', 'まちがいを直すだけでなく、理由が分かるように教える'],
-    beforeLabel: '子どもの文', before: 'きのう、こうえんに あそんだ。',
-    afterLabel: '伝え方の例', after: '「こうえんに行く」は「に」。「こうえんであそぶ」は「で」。何かをする場所には「で」を使うよ。',
-  },
+];
+const writing = SERVICES.filter((s) => s.id !== 'teaching');
+const teaching = SERVICES.find((s) => s.id === 'teaching')!;
+
+// 04 子どもの日本語・国語。相手・内容・形・経験は本人に確認済み（2026-12-28）
+const kids = [
+  { who: '海外で育つ日本の子', text: '日本人学校、現地校、インターナショナルスクール。通う学校が違っても、日本語で読む力、書く力を育てていきたい子に。' },
+  { who: '日本に帰国した子', text: '話すのは平気でも、教科書の言葉や漢字でつまずくことがあります。学校の国語に追いつきたい子に。' },
+  { who: '日本語が初めての子', text: '家では別の言葉を話している子に。あいさつや身のまわりの言葉から始めます。必要なときは英語でも説明します。' },
+  { who: '日本に住む小学生', text: '作文に何を書けばいいか分からない。文章を読むのが苦手。そんな子に。' },
+];
+const learn = [
+  { title: '書く', text: '日記、作文、感想文。まず話して、書きたいことを見つけてから書きます。' },
+  { title: '読む', text: '音読と読解。声に出して読み、「だれが、どうした」をいっしょに確かめます。' },
+  { title: '漢字・言葉', text: '書いて覚えるだけでなく、文の中で使って、自分の言葉にしていきます。' },
+  { title: '話す', text: '日本語でのやりとりや発表。言いたいことを、最後まで言えるようにします。' },
+];
+const flow = [
+  { title: 'その子の「今」を知る', text: '好きなこと、得意なこと、困っていることを、お子さんと保護者の方に聞きます。' },
+  { title: '1回に、めあてを1つ', text: '「今日は、いつ・どこで・だれが、を書く」のように、できたと分かる目標にします。' },
+  { title: '保護者の方に伝える', text: 'できるようになったことと、家でできる練習を、短くお伝えします。' },
 ];
 const cares = [
   { title: '読む人から考える', text: '小学校で教えていたころから、「どう言えば伝わるか」を考えてきました。文章でも、まず読む人を思い浮かべます。' },
@@ -39,7 +55,7 @@ const cares = [
       <h1><span class="nb">伝わる日本語に、</span><span class="nb">整える。</span><br /><span class="nb">学びを、手わたす。</span></h1>
       <p class="lead">英語を自然な日本語にすること。書きたいことを、読みやすい順番に並べること。そして、子どもに教えること。{AUTHOR_NAME}ができる仕事を紹介します。</p>
 
-      {SERVICES.map((s, i) => (
+      {writing.map((s, i) => (
         <section class="service" id={s.id}>
           <div>
             <p class="no">{String(i + 1).padStart(2, '0')}</p>
@@ -53,7 +69,43 @@ const cares = [
           </dl>
         </section>
       ))}
-      <p class="note">例文は、説明のために作ったものです。実際の依頼や、子どもが書いた文章ではありません。</p>
+      <p class="note">例文は、説明のために作ったものです。実際の依頼の文章ではありません。</p>
+
+      <section class="teach" id={teaching.id}>
+        <div class="teach-head">
+          <p class="no">04</p>
+          <h2>{teaching.title}</h2>
+          <p class="catch">「書けない」の前に、<span class="nb">「何を書きたい？」を聞く。</span></p>
+          <p>まちがいを赤ペンで直すだけでは、次も同じところでつまずきます。どうしてそう書いたのかを聞いて、理由が分かるように教えます。レッスンはオンラインの1対1。その子の速さで進めます。</p>
+        </div>
+
+        <h3>こんな子に</h3>
+        <ul class="kids">{kids.map((k) => <li><h4>{k.who}</h4><p>{k.text}</p></li>)}</ul>
+
+        <h3>いっしょに取り組むこと</h3>
+        <dl class="learn">{learn.map((l) => <div><dt>{l.title}</dt><dd>{l.text}</dd></div>)}</dl>
+
+        <h3>たとえば、こう教えます</h3>
+        <div class="talk">
+          <p class="kid"><span>子どもの文</span>きのう、こうえんに あそんだ。</p>
+          <p class="koko"><span>{AUTHOR_NAME}</span>公園で遊んだんだね。何をして遊んだの？</p>
+          <p class="koko"><span>{AUTHOR_NAME}</span>「こうえん<b>に</b> 行く」は「に」。「こうえん<b>で</b> あそぶ」は「で」。何かをする場所には「で」を使うよ。じゃあ、「がっこう＿ べんきょうする」は、どっちかな？</p>
+          <p class="small">説明のために作ったやりとりです。実際の子どもの文章ではありません。</p>
+        </div>
+
+        <h3>レッスンの進め方</h3>
+        <ol class="flow">{flow.map((f) => <li><h4>{f.title}</h4><p>{f.text}</p></li>)}</ol>
+
+        <div class="career">
+          <h3>これまでの経験</h3>
+          <ul>
+            <li>国内の公立小学校、東南アジアの日本人学校、インターナショナルスクールで勤務</li>
+            <li>小学校で国語の授業を担当</li>
+            <li>日本語が母語ではない子にも指導。必要なときは英語も使って説明</li>
+            <li>学習の様子や家での取り組み方を、保護者の方と共有</li>
+          </ul>
+        </div>
+      </section>
 
       <h2>大切にしていること</h2>
       <ul class="cares">{cares.map((c) => <li><h3>{c.title}</h3><p>{c.text}</p></li>)}</ul>
@@ -82,12 +134,40 @@ const cares = [
   .sample .before { color: var(--muted); padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
   .sample .after { font-family: var(--font-serif); font-size: 1.15rem; }
   .note { font-size: 0.875rem; color: var(--muted); margin: 0; }
+  /* 04 子どもの日本語・国語 */
+  .teach { margin-top: 3.5rem; padding: clamp(1.75rem, 5vw, 3.5rem); background: var(--paper); border-top: 3px solid var(--green); scroll-margin-top: 5rem; }
+  .teach h2 { margin: 0 0 1rem; }
+  .teach h3 { margin: 2.75rem 0 1rem; font-size: 1.2rem; }
+  .teach h4 { margin: 0 0 0.35rem; font-family: var(--font-serif); font-weight: 600; font-size: 1.05rem; }
+  .teach ul, .teach ol { margin: 0; padding: 0; list-style: none; }
+  .teach li p, .teach dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .teach-head p:last-child { max-width: var(--measure); margin: 0; }
+  .catch { margin: 0 0 1rem; font-family: var(--font-serif); font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.6; color: var(--green); }
+  .kids { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
+  .kids li { padding-top: 1rem; border-top: 1px solid var(--line); }
+  .learn { margin: 0; }
+  .learn div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 0.8rem; border-top: 1px solid var(--line); }
+  .learn dt { font-family: var(--font-serif); font-weight: 600; }
+  .talk { display: grid; gap: 0.9rem; }
+  .talk p { margin: 0; max-width: 34rem; padding: 0.9rem 1.2rem; border-radius: 0.9rem; line-height: 1.8; }
+  .talk span { display: block; font-size: 0.8125rem; color: var(--muted); }
+  .talk .kid { background: var(--kinari-deep); border-bottom-left-radius: 0; }
+  .talk .koko { justify-self: end; background: color-mix(in srgb, var(--green) 12%, var(--paper)); border-bottom-right-radius: 0; }
+  .talk b { color: var(--green); }
+  .talk .small { padding: 0; font-size: 0.875rem; color: var(--muted); }
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; counter-reset: f; }
+  .flow li { counter-increment: f; }
+  .flow li::before { content: counter(f); font-family: 'Didot', 'Bodoni 72', var(--font-serif); font-style: italic; font-size: 1.6rem; line-height: 1.4; color: var(--green-soft); }
+  .career { margin-top: 2.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .career h3 { margin-top: 0; }
+  .teach .career ul { list-style: disc; padding-left: 1.2rem; }
   .cares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; }
+  .cares { margin-top: 1rem; }
   .cares h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
   .cares p { margin: 0; color: var(--muted); font-size: 0.95rem; }
   .who { margin-top: 3.5rem; padding: clamp(1.75rem, 5vw, 3rem); background: var(--green-deep); color: var(--on-dark); }
   .who h2 { margin-top: 0; }
   .who .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 1rem; }
   .status { margin: 0; font-size: 0.9rem; opacity: 0.85; }
-  @media (max-width: 48rem) { .service, .cares { grid-template-columns: 1fr; } }
+  @media (max-width: 48rem) { .service, .cares, .kids, .flow { grid-template-columns: 1fr; } }
 </style>

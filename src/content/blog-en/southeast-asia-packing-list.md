@@ -1,5 +1,6 @@
 ---
-title: 'What to Pack for Southeast Asia: What I Didn’t Need (and What I Did) After 4 Years There'
+title: 'Southeast Asia: What to Pack, What to Skip'
+seoTitle: 'What to Pack for Southeast Asia: What I Didn’t Need (and What I Did) After 4 Years There'
 description: 'After four years living in Southeast Asia: what you can leave at home, and what’s worth bringing even to the hottest places.'
 pubDate: 2026-12-07
 category: 'overseas-life'

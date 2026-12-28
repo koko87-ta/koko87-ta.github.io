@@ -1,5 +1,6 @@
 ---
-title: '3 Yoga Studios I Kept Going Back to During a Month in Bali (Ubud & Uluwatu)'
+title: '3 Yoga Studios I Kept Going Back to in Bali'
+seoTitle: '3 Yoga Studios I Kept Going Back to During a Month in Bali (Ubud & Uluwatu)'
 description: 'Ten years into yoga, I spent a month practicing in Ubud and Uluwatu. My three favorite studios, Alchemy vs. The Yoga Barn, and what to bring.'
 pubDate: 2026-12-08
 category: 'overseas-life'

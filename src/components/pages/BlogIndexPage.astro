@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
 import CategoryNav from '../CategoryNav.astro';
+import FeedList from '../FeedList.astro';
+import { MEDIUM_URL } from '../../consts';
 import { getPosts } from '../../lib/posts';
 import { UI, type Lang } from '../../i18n';
 interface Props { lang: Lang }
@@ -14,9 +16,25 @@ const posts = await getPosts(lang);
     <div class="wrap">
       <p class="eyebrow">Blog</p>
       <h1>{t.blogTitle}</h1>
+      <!-- Medium の新着：英語版だけ。毎日18時ごろに自動で入れ替わる -->
+      {lang === 'en' && (<>
+        <div class="medium">
+          <div class="row"><h2>New on Medium</h2><a href={MEDIUM_URL} rel="noopener" target="_blank">{t.mediumButton}</a></div>
+          <p class="muted">{t.mediumLead}</p>
+          <FeedList source="medium" lang={lang} limit={6} />
+        </div>
+        <h2 class="own">On this site</h2>
+      </>)}
       <CategoryNav />
       {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="muted">{t.noPosts}</p>}
     </div>
   </section>
 </BaseLayout>
-<style>.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem 2rem; }</style>
+<style>
+  .medium { margin: 2.5rem 0 3.5rem; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .row h2 { margin: 0; }
+  .row a { font-size: 0.9rem; text-decoration: none; }
+  .own { margin: 0 0 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem 2rem; }
+</style>

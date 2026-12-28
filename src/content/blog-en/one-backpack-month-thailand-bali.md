@@ -1,5 +1,6 @@
 ---
-title: 'One Month, Light Luggage: What I Actually Used in Thailand and Bali'
+title: 'One Month, Light Luggage'
+seoTitle: 'One Month, Light Luggage: What I Actually Used in Thailand and Bali'
 description: 'A month each in Thailand and Bali with a small suitcase and a backpack: what I brought and actually used, what I bought locally, and what I didn’t need.'
 pubDate: 2026-12-07
 category: 'overseas-life'

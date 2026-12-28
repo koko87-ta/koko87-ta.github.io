@@ -39,6 +39,9 @@ const works = (await getWorks()).slice(0, 2);
     </nav>
   </section>
 
+  <!-- 旅先の写真が横に流れる帯 -->
+  <PhotoStrip lang={lang} />
+
   <section class="section latest">
     <div class="wrap">
       <div class="head-row"><div><p class="eyebrow">Latest</p><h2>{t.latest}</h2></div><a href={withLang(lang, "/blog/")}>{t.seeAll}</a></div>
@@ -51,9 +54,6 @@ const works = (await getWorks()).slice(0, 2);
       )}
     </div>
   </section>
-
-  <!-- 旅先の写真が横に流れる帯 -->
-  <PhotoStrip lang={lang} />
 
   <!-- お仕事紹介：日本語版だけ。くわしくは /services/ -->
   {lang === 'ja' && (

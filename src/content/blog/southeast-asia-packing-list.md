@@ -4,6 +4,8 @@ seoTitle: '東南アジア旅行の持ち物｜4年住んでわかった、い�
 description: '東南アジアの2つの国に計4年住んだ経験から、日本から持っていかなくていい物と、暑い国でも必ず持っていくべき物を正直にまとめました。'
 pubDate: 2026-12-07
 category: 'overseas-life'
+heroImage: '../../assets/strip/white-beach.jpg'
+heroAlt: '白い砂浜と、遠くに島が見える青い海'
 tags: ['東南アジア', '持ち物', '海外生活', '旅行準備']
 draft: false
 ---

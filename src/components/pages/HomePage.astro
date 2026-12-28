@@ -60,7 +60,7 @@ const works = (await getWorks()).slice(0, 2);
     <section class="section services">
       <div class="wrap">
         <div class="head-row"><div><p class="eyebrow">Services</p><h2>ことばと学びの仕事</h2></div><a href="/services/">くわしく見る →</a></div>
-        <ul>{SERVICES.map((s) => <li><a href={`/services/#${s.id}`}><span class="t">{s.title}</span><span class="d">{s.text}</span></a></li>)}</ul>
+        <ul>{SERVICES.map((s) => <li><a href={`/services/#${s.id}`}><span class="t">{s.phrases.map((w) => <span class="nb">{w}</span>)}</span><span class="d">{s.text}</span></a></li>)}</ul>
       </div>
     </section>
   )}

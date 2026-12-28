@@ -43,6 +43,11 @@ h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 0 0 1rem; }
 h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); margin: 3rem 0 1rem; }
 h3 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
 
+/* 日本語を言葉の途中で改行しない。.nb で囲んだ所はひとかたまり。
+   auto-phrase は対応しているブラウザ（Chrome など）だけで効き、ほかでは今までどおり */
+.nb { display: inline-block; }
+:lang(ja) :is(h1, h2, h3, .t, .d, .desc) { word-break: auto-phrase; }
+
 .wrap { width: min(100% - 3rem, var(--wrap)); margin-inline: auto; }
 .narrow { width: min(100% - 3rem, var(--measure)); margin-inline: auto; }
 .section { padding-block: var(--space); }

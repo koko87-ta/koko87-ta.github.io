@@ -59,7 +59,7 @@ const cares = [
         <section class="service" id={s.id}>
           <div>
             <p class="no">{String(i + 1).padStart(2, '0')}</p>
-            <h2>{s.title}</h2>
+            <h2>{s.phrases.map((w) => <span class="nb">{w}</span>)}</h2>
             <p class="text">{s.text}</p>
             <ul>{details[i].points.map((p) => <li>{p}</li>)}</ul>
           </div>
@@ -74,7 +74,7 @@ const cares = [
       <section class="teach" id={teaching.id}>
         <div class="teach-head">
           <p class="no">04</p>
-          <h2>{teaching.title}</h2>
+          <h2>{teaching.phrases.map((w) => <span class="nb">{w}</span>)}</h2>
           <p class="catch">「書けない」の前に、<span class="nb">「何を書きたい？」を聞く。</span></p>
           <p>まちがいを赤ペンで直すだけでは、次も同じところでつまずきます。どうしてそう書いたのかを聞いて、理由が分かるように教えます。レッスンはオンラインの1対1。その子の速さで進めます。</p>
         </div>
@@ -121,7 +121,6 @@ const cares = [
 </BaseLayout>
 <style>
   .page { max-width: 60rem; }
-  .nb { display: inline-block; }
   .service { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.25rem, 5vw, 3.5rem); border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
   .lead + .service { margin-top: 3rem; }
   .no { font-family: 'Didot', 'Bodoni 72', var(--font-serif); font-style: italic; font-size: 1.8rem; line-height: 1; color: var(--green-soft); margin: 0 0 0.5rem; }

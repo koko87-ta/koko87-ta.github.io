@@ -30,16 +30,16 @@ const isActive = (href: string) => {
   </div>
 </header>
 <style>
-  .site-header { background: color-mix(in srgb, var(--green-deep) 94%, transparent); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); border-bottom: 1px solid color-mix(in srgb, var(--on-dark) 12%, transparent); }
+  .site-header { background: color-mix(in srgb, var(--kinari) 95%, transparent); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; flex-wrap: wrap; }
-  .logo { font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 0.12em; color: var(--on-dark); text-decoration: none; }
-  .logo:hover { color: var(--accent); }
+  .logo { font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: 0.12em; color: var(--green-deep); text-decoration: none; }
+  .logo:hover { color: var(--green-soft); }
   ul { list-style: none; display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); margin: 0; padding: 0; }
-  nav a { color: color-mix(in srgb, var(--on-dark) 85%, transparent); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.15em; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
-  nav a:hover, nav a[aria-current='page'] { color: var(--on-dark); border-bottom-color: var(--accent); }
-  .lang a { font-size: 0.85rem; letter-spacing: 0.1em; padding: 0.3rem 0.6rem; border: 1px solid color-mix(in srgb, var(--on-dark) 30%, transparent); border-radius: 999px; }
-  .lang a:hover { border-color: var(--accent); }
-  .lang .on { color: var(--accent); }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.15em; padding-block: 0.25rem; border-bottom: 1px solid transparent; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--green-deep); border-bottom-color: var(--green); }
+  .lang a { font-size: 0.85rem; letter-spacing: 0.1em; padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; }
+  .lang a:hover { border-color: var(--green); }
+  .lang .on { color: var(--green-deep); font-weight: 600; }
   .lang .sep { margin-inline: 0.3em; opacity: 0.5; }
   /* スマホ：サイト名の段（2.5rem）は上へ流れて隠れ、メニューの1段だけが残る */
   @media (max-width: 40rem) {

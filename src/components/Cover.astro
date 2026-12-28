@@ -1,0 +1,98 @@
+---
+// トップの表紙：机の上に旅の写真をちらしたような見た目。真ん中に縦書きの言葉を置く。
+// 写真を入れ替えるとき：src/assets/strip/ にある写真の名前を PHOTOS の name に書く。
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { SITE_TITLE } from '../consts';
+import { withLang, UI, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+
+// 表紙の言葉。日本語は縦書きの3行、英語は横書きの3行
+const phrase = lang === 'ja' ? ['暮らしと', '学びと、', 'はたらくこと。'] : ['Notes on living,', 'learning,', 'and work.'];
+const who = lang === 'ja' ? '元・小学校の先生、kokoのノート' : 'by koko, a former teacher from Japan';
+
+// spot は置き場所の名前（位置と傾きは下の CSS で決めている）
+const PHOTOS = [
+  { name: 'clear-sea', spot: 'p1' },
+  { name: 'dinosaur', spot: 'p2' },
+  { name: 'marble-mountains', spot: 'p3' },
+  { name: 'santa-village', spot: 'p4' },
+  { name: 'flower-arcade', spot: 'p5' },
+  { name: 'winter-street', spot: 'p6' },
+];
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/strip/*.jpg', { eager: true });
+const photos = await Promise.all(
+  PHOTOS.map(async ({ name, spot }) => {
+    const src = files[`../assets/strip/${name}.jpg`].default;
+    const width = src.width > src.height ? 600 : 320;
+    const height = Math.round((src.height / src.width) * width);
+    const img = await getImage({ src, width, height, format: 'webp', quality: 70 });
+    return { src: img.src, width, height, spot };
+  }),
+);
+---
+<section class="cover">
+  <div class:list={['desk', lang]}>
+    {/* 飾りの写真。同じ写真の説明は「写真の帯」のほうに付けている */}
+    {photos.map((p) => <div class:list={['photo', p.spot]} aria-hidden="true"><img src={p.src} width={p.width} height={p.height} alt="" decoding="async" /></div>)}
+    <div class="mid">
+      <h1 class="phrase" aria-label={t.tagline}>{phrase.map((line) => <span aria-hidden="true">{line}</span>)}</h1>
+      <p class="name">{SITE_TITLE}</p>
+      <p class="who">{who}</p>
+      <p class="actions"><a class="btn fill" href={withLang(lang, '/blog/')}>{t.readBlog}</a> <a class="btn" href={withLang(lang, '/about/')}>{t.seeProfile}</a></p>
+    </div>
+  </div>
+</section>
+<style>
+  .cover { overflow: hidden; background: var(--kinari); }
+  .desk { position: relative; height: 43rem; max-width: 86rem; margin-inline: auto; }
+
+  /* 真ん中の言葉 */
+  .mid { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 92vw; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .phrase { margin: 0; font-weight: 400; color: var(--green-deep); }
+  .phrase::after { display: none; }
+  .phrase span { display: block; white-space: nowrap; }
+  .ja .phrase { writing-mode: vertical-rl; text-align: start; font-size: 3rem; line-height: 1.75; letter-spacing: 0.06em; }
+  .ja .phrase span:nth-child(2) { padding-top: 0.6em; }
+  .ja .phrase span:nth-child(3) { padding-top: 1.2em; color: var(--green-soft); }
+  .en .phrase { font-family: 'Didot', 'Bodoni 72', 'Playfair Display', var(--font-serif); font-size: clamp(2.6rem, 4.6vw, 3.8rem); line-height: 1.15; letter-spacing: -0.01em; }
+  .en .phrase span:nth-child(3) { font-style: italic; color: var(--green-soft); }
+  .name { margin: 1rem 0 0; font-family: 'Didot', 'Bodoni 72', 'Playfair Display', var(--font-serif); font-style: italic; font-size: 1.75rem; line-height: 1.3; color: var(--green); }
+  .who { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.4rem 0 0; }
+  .btn { background: var(--kinari); }
+  .btn:hover, .btn.fill { background: var(--green); color: var(--kinari); }
+  .btn.fill:hover { background: var(--green-deep); }
+
+  /* ちらした写真。--r は傾き、--w は動きのずれ */
+  .photo { position: absolute; left: var(--x); top: var(--y); width: var(--s); padding: 0.55rem 0.55rem 1.9rem; background: #fffdf8; box-shadow: 0 0.5rem 1.4rem rgb(28 47 37 / 0.19); transform: rotate(var(--r)); animation: sway 7s ease-in-out var(--w, 0s) infinite alternate; }
+  .photo img { display: block; width: 100%; height: auto; }
+  .p1 { --x: 4%; --y: 7%; --s: 22%; --r: -6deg; }
+  .p2 { --x: 27%; --y: 14%; --s: 10%; --r: 8deg; --w: -4s; }
+  .p3 { --x: 11%; --y: 54%; --s: 21%; --r: 4deg; --w: -5s; }
+  .p4 { --x: 73%; --y: 6%; --s: 21%; --r: 5deg; --w: -3s; }
+  .p5 { --x: 88%; --y: 37%; --s: 10.5%; --r: -8deg; --w: -6s; }
+  .p6 { --x: 66%; --y: 54%; --s: 22%; --r: -4deg; --w: -2s; }
+  .en .p2 { --x: 1.5%; --y: 41%; }
+  @keyframes sway { to { transform: translateY(-0.75rem) rotate(calc(var(--r) + 1.2deg)); } }
+  @media (prefers-reduced-motion: reduce) { .photo { animation: none; } }
+
+  @media (max-width: 68rem) {
+    .p2, .p5 { display: none; }
+    .p1 { --x: -2%; } .p3 { --x: 2%; } .p4 { --x: 76%; --s: 24%; } .p6 { --x: 74%; --s: 24%; }
+  }
+  /* スマホ：写真は四隅からのぞかせる */
+  @media (max-width: 44rem) {
+    .desk.ja { height: 48rem; }
+    .ja .phrase { font-size: 2.4rem; }
+    .en .phrase { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+    .photo { padding: 0.35rem 0.35rem 1.1rem; }
+    .p1 { --x: -6%; --y: 2.5%; --s: 36%; } .p4 { --x: 69%; --y: 2%; --s: 36%; }
+    .p3 { --x: -5%; --y: 84%; --s: 36%; } .p6 { --x: 68%; --y: 83.5%; --s: 36%; }
+    .en .p1, .en .p4 { --s: 44%; } .en .p4 { --x: 62%; } .en .p3 { --y: 78%; --s: 48%; } .en .p6 { --x: 60%; --y: 80%; --s: 48%; }
+    .actions { gap: 0.6rem; }
+    .actions .btn { padding: 0.6rem 1rem; letter-spacing: 0.04em; }
+  }
+</style>

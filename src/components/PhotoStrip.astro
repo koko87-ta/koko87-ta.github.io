@@ -9,19 +9,19 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 
 const PHOTOS = [
-  ['marble-mountains', '青空の下、町の中にそびえる岩山', 'Rocky hills rising above a town under a blue sky'],
-  ['santa-village', '雪のサンタクロース村と、明かりのついた三角屋根', 'Santa Claus Village in the snow, its pointed roof lit up'],
-  ['clear-sea', '底まで透ける青緑の海と入道雲', 'Clear blue-green sea with towering clouds'],
+  ['red-lanterns', '赤い提灯が連なる、にぎやかな屋台の通り', 'A busy street of food stalls under red lanterns'],
+  ['white-beach', '白い砂浜と遠浅の海', 'White sand and a shallow sea'],
   ['street-coffee', '路地にあるコーヒー店と、外の席でくつろぐ人たち', 'A back-street coffee shop with people sitting outside'],
   ['snow-mountain-road', '雪山のあいだを抜ける道路', 'A road running between snowy mountains'],
-  ['red-lanterns', '赤い提灯が連なる、にぎやかな屋台の通り', 'A busy street of food stalls under red lanterns'],
-  ['winter-street', '電球の飾りがともる冬の石畳の通り', 'A cobbled winter street with strings of lights'],
-  ['white-beach', '白い砂浜と遠浅の海', 'White sand and a shallow sea'],
-  ['flower-arcade', 'ブーゲンビリアの咲く軒下の通路を歩く後ろ姿', 'Walking along a covered path with bougainvillea'],
   ['blue-ice', '水辺に張った青く透ける氷', 'Translucent blue ice at the water’s edge'],
-  ['dinosaur', '口を開けた恐竜の頭の骨格', 'A dinosaur skull with its jaws open'],
   ['snow-field', '夕方の光がさす雪の原っぱ', 'A snowy field in low sunlight'],
+  ['clear-sea', '底まで透ける青緑の海と入道雲', 'Clear blue-green sea with towering clouds'],
+  ['santa-village', '雪のサンタクロース村と、明かりのついた三角屋根', 'Santa Claus Village in the snow, its pointed roof lit up'],
+  ['marble-mountains', '青空の下、町の中にそびえる岩山', 'Rocky hills rising above a town under a blue sky'],
+  ['winter-street', '電球の飾りがともる冬の石畳の通り', 'A cobbled winter street with strings of lights'],
+  ['flower-arcade', 'ブーゲンビリアの咲く軒下の通路を歩く後ろ姿', 'Walking along a covered path with bougainvillea'],
   ['frost', '枝のように伸びた霜の結晶', 'Feathery frost crystals'],
+  ['dinosaur', '口を開けた恐竜の頭の骨格', 'A dinosaur skull with its jaws open'],
 ] as const;
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/strip/*.jpg', { eager: true });
@@ -53,7 +53,7 @@ const text = lang === 'ja' ? { stop: '止める', play: '動かす' } : { stop: 
   <div class="wrap control"><button type="button" data-stop={text.stop} data-play={text.play}>{text.stop}</button></div>
 </section>
 <style>
-  .strip { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .strip { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
   .window { overflow: hidden; }
   .track { display: flex; width: max-content; animation: flow 130s linear infinite; }
   ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }

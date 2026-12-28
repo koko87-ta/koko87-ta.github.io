@@ -11,7 +11,8 @@ const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
+      title: z.string(), // 画面に出る短いタイトル
+      seoTitle: z.string().optional(), // 検索結果に出したい詳しいタイトル（なければ title を使う）
       description: z.string().max(160), // 検索結果に出る説明文。120字前後が目安
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),

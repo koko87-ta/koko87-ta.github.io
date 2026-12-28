@@ -14,7 +14,7 @@ interface Props {
 const { lang, post, altHref } = Astro.props;
 const t = UI[lang];
 const { Content } = await render(post);
-const { title, description, pubDate, updatedDate, category, tags, heroImage, heroAlt, heroCaption } = post.data;
+const { title, seoTitle, description, pubDate, updatedDate, category, tags, heroImage, heroAlt, heroCaption } = post.data;
 
 // 構造化データ（検索エンジンに「これはブログ記事です」と正確に伝える）
 const ogImage = await shareImage(heroImage);
@@ -38,7 +38,7 @@ const crumbs = breadcrumb(lang, [
   { name: title, path: Astro.url.pathname },
 ]);
 ---
-<BaseLayout title={title} description={description} type="article" publishedTime={pubDate} image={ogImage} altHref={altHref}>
+<BaseLayout title={seoTitle ?? title} description={description} type="article" publishedTime={pubDate} image={ogImage} altHref={altHref}>
   <script slot="head" type="application/ld+json" set:html={toJsonLd(article, crumbs)} />
   <article class="section">
     <header class="narrow head">

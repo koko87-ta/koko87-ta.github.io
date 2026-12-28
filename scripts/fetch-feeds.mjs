@@ -23,8 +23,9 @@ const tag = (xml, name) => {
 };
 const text = (html) => decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const excerpt = (html, max) => {
-  const t = text(html).replace(/^こんにちは、教室の外の授業ノートです。\s*/, '');
-  return t.length > max ? t.slice(0, max).trimEnd() + '…' : t;
+  // 写真の下の注釈（figcaption）は、説明文に混ぜない
+  const t = text(html.replace(/<figcaption[\s\S]*?<\/figcaption>/g, ' ')).replace(/^こんにちは、教室の外の授業ノートです。\s*/, '');
+  return t.length > max ? t.slice(0, max).replace(/\s+[A-Za-z’'-]*$/, '').trimEnd() + '…' : t;
 };
 
 function parse(source, xml) {

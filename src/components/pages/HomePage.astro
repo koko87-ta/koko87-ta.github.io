@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
-import FeedList from '../FeedList.astro';
+import MediumCard from '../MediumCard.astro';
+import feeds from '../../data/feeds.json';
 import PhotoStrip from '../PhotoStrip.astro';
 import Cover from '../Cover.astro';
 import { CATEGORIES, SERVICES, MEDIUM_URL, categoryLabel, categoryDescription } from '../../consts';
@@ -12,6 +13,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = UI[lang];
 const posts = (await getPosts(lang)).slice(0, 3);
+// 英語版だけ：Medium の新着とサイトの記事を、交互に混ぜて並べる
+// （日付順にすると、更新の多い Medium だけで埋まってしまうため）
+const medium = lang === 'en' ? (feeds.medium ?? []).slice(0, 3) : [];
 const works = (await getWorks()).slice(0, 2);
 ---
 <BaseLayout fullTitle={t.homeTitle} description={t.homeDescription}>
@@ -38,7 +42,13 @@ const works = (await getWorks()).slice(0, 2);
   <section class="section latest">
     <div class="wrap">
       <div class="head-row"><div><p class="eyebrow">Latest</p><h2>{t.latest}</h2></div><a href={withLang(lang, "/blog/")}>{t.seeAll}</a></div>
-      {posts.length ? <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="empty">{t.noPosts}</p>}
+      {posts.length || medium.length ? <div class="grid">{[0, 1, 2].map((i) => <>{medium[i] && <MediumCard item={medium[i]} />}{posts[i] && <PostCard post={posts[i]} />}</>)}</div> : <p class="empty">{t.noPosts}</p>}
+      {lang === 'en' && (
+        <div class="more">
+          <p>{t.mediumLead} <a href={MEDIUM_URL} rel="noopener" target="_blank">{t.mediumButton}</a></p>
+          <p>New: <a href="/en/translation/">free check for your AI-translated Japanese →</a></p>
+        </div>
+      )}
     </div>
   </section>
 
@@ -61,18 +71,6 @@ const works = (await getWorks()).slice(0, 2);
       <div class="wrap">
         <div class="head-row"><div><p class="eyebrow">Works</p><h2>{t.works}</h2></div><a href={withLang(lang, "/works/")}>{t.seeAll}</a></div>
         <ul class="works">{works.map((w, i) => <li><a href={`/works/${w.id}/`}><span class="no">{String(i + 1).padStart(2, '0')}</span><span class="t">{w.data.title}</span><span class="d">{w.data.description}</span></a></li>)}</ul>
-      </div>
-    </section>
-  )}
-
-  <!-- Medium の新着：英語版だけ。訪日旅行者向けの記事なので -->
-  {lang === 'en' && (
-    <section class="section">
-      <div class="wrap">
-        <div class="head-row"><div><p class="eyebrow">On Medium</p><h2>{t.mediumHeading}</h2></div><a href={MEDIUM_URL} rel="noopener" target="_blank">{t.mediumButton}</a></div>
-        <p class="lead">{t.mediumLead}</p>
-        <FeedList source="medium" lang={lang} />
-        <p class="promo">New: <a href="/en/translation/">free check for your AI-translated Japanese →</a></p>
       </div>
     </section>
   )}
@@ -116,8 +114,8 @@ const works = (await getWorks()).slice(0, 2);
   .works .d { font-size: 0.9rem; color: color-mix(in srgb, var(--on-dark) 78%, transparent); }
 
   .latest { padding-block: clamp(3rem, 6vw, 5rem); }
-  .section .lead { max-width: 40rem; }
-  .promo { margin: 0; font-family: var(--font-serif); font-size: 1.05rem; }
+  .more { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .more p { margin: 0 0 0.5rem; }
   @media (max-width: 64rem) { .services ul { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 36rem) { .services ul { grid-template-columns: 1fr; } }
   @media (max-width: 52rem) {

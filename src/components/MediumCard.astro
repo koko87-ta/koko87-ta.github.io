@@ -1,0 +1,26 @@
+---
+// Medium の記事を、サイトの記事（PostCard）と同じ見た目で出すカードです。
+import FormattedDate from './FormattedDate.astro';
+interface Props { item: { title: string; link: string; date: string; image?: string; excerpt?: string } }
+const { item } = Astro.props;
+---
+<article class="card">
+  <a href={item.link} class="thumb" tabindex="-1" aria-hidden="true" rel="noopener" target="_blank">
+    {item.image ? <img src={item.image} alt="" loading="lazy" decoding="async" /> : <div class="photo-placeholder">Medium</div>}
+  </a>
+  <p class="meta"><span>Medium ↗</span> · <FormattedDate date={new Date(item.date)} /></p>
+  <h3><a href={item.link} rel="noopener" target="_blank">{item.title}</a></h3>
+  {item.excerpt && <p class="desc">{item.excerpt}</p>}
+</article>
+<style>
+  .card h3 { margin: 0.4rem 0 0.5rem; font-size: 1.1rem; }
+  .card h3 a { color: var(--ink); text-decoration: none; }
+  .card h3 a:hover { color: var(--green); }
+  .thumb { display: block; overflow: hidden; margin-bottom: 1rem; text-decoration: none; }
+  .thumb img, .thumb .photo-placeholder { aspect-ratio: 1200 / 630; width: 100%; transition: transform 0.4s; }
+  .thumb img { object-fit: cover; background: var(--kinari-deep); }
+  .card:hover .thumb img { transform: scale(1.03); }
+  .meta { font-size: 0.875rem; color: var(--muted); margin: 0; letter-spacing: 0.05em; }
+  .meta span { color: var(--green-soft); }
+  .desc { font-size: 0.95rem; color: var(--muted); margin: 0; line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

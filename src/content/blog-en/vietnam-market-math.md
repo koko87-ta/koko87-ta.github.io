@@ -4,6 +4,8 @@ seoTitle: 'A Vietnamese Market Is a Math Classroom: 2 Lesson Ideas from a Former
 description: 'Banknotes full of zeros teach place value and rounding; market haggling teaches percentages. Two math lesson ideas I found while traveling.'
 pubDate: 2026-12-09
 category: 'learning'
+heroImage: '../../assets/blog/vietnam-market-cover-en.png'
+heroAlt: 'Illustration of a Vietnamese market stall with baskets of fruit and nuts'
 tags: ['Vietnam', 'math', 'lesson ideas', 'elementary school']
 ---
 
